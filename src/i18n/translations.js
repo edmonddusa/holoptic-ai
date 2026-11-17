@@ -1,0 +1,725 @@
+export const translations = {
+  en: {
+    langName: "English",
+    navHome: "Home",
+    navPricing: "Pricing",
+    navContact: "Contact",
+    navQuote: "Get a quote",
+    langLabel: "Language",
+
+    heroPill1: "Private • Offline",
+    heroPill2: "No API bills",
+    heroPill3: "EU data sovereignty",
+    heroPill4: "Plug and play",
+
+    homeTitle: "Local AI that doesn't cost a fortune.",
+    homeLead:
+      "Run powerful AI models inside your own network. Keep sensitive data private, eliminate recurring API costs, and ship value today.",
+    homeCta1: "Talk to Eddie",
+    homeCta2: "See pricing",
+    homeNote:
+      "Built for SMEs, law and accounting offices, engineering teams, and anyone who cares about privacy.",
+
+    homeCardTitle: "Reference build (example)",
+    homeSpec1: "Ryzen AI Max+ 395 (16C/32T, up to 5.1GHz)",
+    homeSpec2: "RDNA 3.5 GPU with unified memory",
+    homeSpec3: "128GB unified memory",
+    homeSpec4: "2TB NVMe SSD",
+    homePriceHw: "hardware (new)",
+    homePriceSetup: "secure Linux setup & hardening",
+    homeCardFoot: "Final price depends on availability and your requirements.",
+
+    whyTitle: "Why local AI",
+    whyLead:
+      "Local AI is about control. You decide where data goes, what is logged, who can access the system, and what it costs over time.",
+    whyC1Title: "Privacy by default",
+    whyC1Body:
+      "Keep client documents, contracts, and internal data inside your own network. No external services required.",
+    whyC2Title: "Predictable cost",
+    whyC2Body:
+      "Pay once for hardware and setup. Avoid recurring API bills, token limits, or pricing surprises.",
+    whyC3Title: "Works offline",
+    whyC3Body:
+      "Ideal for restricted environments and regulated industries. Your AI keeps working even without internet.",
+
+    modelsTitle: "What it can run (examples)",
+    modelsLead:
+      "With 128GB unified memory you can run serious models locally, typically in quantized form, including strong coding and general assistants.",
+    modelsC1Title: "Coding assistants",
+    modelsC1Body: "Great for code review, refactoring, and internal tooling.",
+    modelsC2Title: "General assistants",
+    modelsC2Body: "Good for internal knowledge bases, summarization, and writing.",
+    modelsC3Title: "Private RAG",
+    modelsC3Body: "Chat with your own documents while keeping everything on prem.",
+    modelsNote:
+      "Exact fit depends on quantization level, context size, and workload. I recommend a stable configuration for your use case.",
+
+    setupTitle: "Simple setup",
+    setupLead:
+      "Connect the machine to your local network with an ethernet cable. Anyone on your network can access it through a web browser. The system is isolated from the internet by default and can optionally connect out via VPN.",
+    setupC1Title: "Plug into your network",
+    setupC1Body: "Connect via ethernet cable. No complex configuration needed.",
+    setupC2Title: "Access from any device",
+    setupC2Body: "Anyone on your local network can use it through their browser.",
+    setupC3Title: "Internet isolated",
+    setupC3Body: "Not accessible from the internet. Optional outbound VPN for updates.",
+
+    pricingTitle: "Pricing",
+    pricingLead:
+      "Simple and transparent: hardware at cost, plus setup and hardening. Optional add ons available.",
+    pricingP1Title: "€600 setup & security",
+    pricingP1Lead:
+      "Includes a hardened Linux install and a plug and play local AI stack.",
+    pricingP1L1: "Secure Linux install & hardening",
+    pricingP1L2: "Network ready configuration",
+    pricingP1L3: "Local AI runtime + model loading",
+    pricingP1L4: "Basic monitoring + sensible defaults",
+    pricingP1L5: "Handover documentation",
+    pricingP2Title: "About €3,000 hardware",
+    pricingP2Lead:
+      "Example: Ryzen AI Max+ 395, RDNA 3.5, 128GB unified memory, 2TB NVMe.",
+    pricingP2L1: "Brand new components",
+    pricingP2L2: "Matched for local AI workloads",
+    pricingP2L3: "Quiet and office friendly",
+    pricingP2L4: "Final spec depends on stock",
+
+    contactTitle: "Contact",
+    contactLead:
+      "Tell me what you want to run and whether you need fully offline operation. I will propose a secure, practical setup.",
+    formName: "Your name",
+    formCompany: "Company",
+    formEmail: "Email",
+    formPhone: "Phone (optional)",
+    formMsg:
+      "What do you want to achieve with local AI? Example: internal document assistant, coding help, on prem knowledge base",
+    formSend: "Send inquiry",
+    formEmailDirect: "Or if you prefer, send an email to",
+    formNotice:
+      "This demo shows a success message locally. Hook it up to your backend to receive leads.",
+    formThanksTitle: "Thanks",
+    formThanksBody: "I will get back to you as soon as I can.",
+
+    footerLeft: "Holoptic Kft • Budapest, HU",
+    backToTop: "Back to top"
+  },
+
+  hu: {
+    langName: "Magyar",
+    navHome: "Kezdőlap",
+    navPricing: "Árazás",
+    navContact: "Kapcsolat",
+    navQuote: "Ajánlatkérés",
+    langLabel: "Nyelv",
+
+    heroPill1: "Privát • Offline",
+    heroPill2: "Nincs API díj",
+    heroPill3: "EU adatszuverenitás",
+    heroPill4: "Csatlakoztatod és működik",
+
+    homeTitle: "A helyi AI nem kerül vagyonokba.",
+    homeLead:
+      "Futtass erős AI modelleket a saját hálózatodon belül. Az adatok nálad maradnak, nincs folyamatos API költség, és gyorsan értéket ad.",
+    homeCta1: "Beszélj Eddie-vel",
+    homeCta2: "Árazás",
+    homeNote:
+      "KKV-knak, ügyvédi és könyvelő irodáknak, mérnök csapatoknak, és mindenkinek, akinek fontos az adatvédelem.",
+
+    homeCardTitle: "Referencia gép (példa)",
+    homeSpec1: "Ryzen AI Max+ 395 (16C/32T, akár 5.1GHz)",
+    homeSpec2: "RDNA 3.5 GPU egységes memóriával",
+    homeSpec3: "128GB egységes memória",
+    homeSpec4: "2TB NVMe SSD",
+    homePriceHw: "új hardver",
+    homePriceSetup: "biztonságos Linux telepítés és hardening",
+    homeCardFoot: "A végső ár a készlettől és az igényektől függ.",
+
+    whyTitle: "Miért helyi AI",
+    whyLead:
+      "A helyi AI a kontrollról szól. Te döntöd el, hova kerülnek az adatok, mi kerül naplózásra, ki fér hozzá, és mennyibe kerül hosszú távon.",
+    whyC1Title: "Alapértelmezett adatvédelem",
+    whyC1Body:
+      "Ügyfélanyagok, szerződések és belső dokumentumok a saját hálózaton belül maradnak. Külső szolgáltatás nélkül.",
+    whyC2Title: "Kiszámítható költség",
+    whyC2Body:
+      "Egyszeri hardver és beállítás. Nincs folyamatos token és API számla, nincs meglepetés.",
+    whyC3Title: "Offline is működik",
+    whyC3Body:
+      "Ideális korlátozott vagy szabályozott környezetben. Internet nélkül is használható.",
+
+    modelsTitle: "Mit tud futtatni (példák)",
+    modelsLead:
+      "128GB egységes memóriával komoly modellek futtathatók helyben, jellemzően kvantált formában, kódoláshoz és általános feladatokra is.",
+    modelsC1Title: "Kódolós asszisztensek",
+    modelsC1Body: "Kód review, refaktorálás, belső eszközök.",
+    modelsC2Title: "Általános asszisztensek",
+    modelsC2Body: "Belső tudásbázis, összefoglalás, szövegírás.",
+    modelsC3Title: "Privát RAG",
+    modelsC3Body: "Csevegés a saját dokumentumaiddal, helyben.",
+    modelsNote:
+      "A pontos kapacitás a kvantálástól, kontextusmérettől és terheléstől függ. Stabil, bevált konfigurációt javaslok.",
+
+    setupTitle: "Egyszerű telepítés",
+    setupLead:
+      "Csatlakoztasd a gépet a helyi hálózatodhoz ethernet kábellel. Bárki a hálózatodon elérheti böngészőből. A rendszer alapból el van szigetelve az internettől, opcionálisan VPN-en keresztül csatlakozhat kifelé.",
+    setupC1Title: "Csatlakoztasd a hálózathoz",
+    setupC1Body: "Ethernet kábellel. Nincs bonyolult beállítás.",
+    setupC2Title: "Elérhető bármely eszközről",
+    setupC2Body: "Bárki a helyi hálózaton használhatja böngészőből.",
+    setupC3Title: "Internet elszigetelt",
+    setupC3Body: "Nem elérhető az internetről. Opcionális kimenő VPN frissítésekhez.",
+
+    pricingTitle: "Árazás",
+    pricingLead:
+      "Egyszerű és átlátható: hardver önköltségen, plusz telepítés és hardening. Opcionális kiegészítők kérhetők.",
+    pricingP1Title: "600 € telepítés és biztonság",
+    pricingP1Lead:
+      "Hardenelt Linux telepítés és használatra kész local AI stack.",
+    pricingP1L1: "Biztonságos Linux telepítés és hardening",
+    pricingP1L2: "Hálózatra kész beállítás",
+    pricingP1L3: "Local AI runtime és modellek betöltése",
+    pricingP1L4: "Alap monitoring és jó defaultok",
+    pricingP1L5: "Átadási dokumentáció",
+    pricingP2Title: "Kb. 3 000 € hardver",
+    pricingP2Lead:
+      "Példa: Ryzen AI Max+ 395, RDNA 3.5, 128GB egységes memória, 2TB NVMe.",
+    pricingP2L1: "Új alkatrészek",
+    pricingP2L2: "AI feladatra hangolva",
+    pricingP2L3: "Csendes, irodabarát",
+    pricingP2L4: "A végső specifikáció a készlettől függ",
+
+    contactTitle: "Kapcsolat",
+    contactLead:
+      "Írd meg, mit szeretnél futtatni és kell-e teljesen offline működés. Biztonságos, gyakorlati megoldást javaslok.",
+    formName: "Név",
+    formCompany: "Cég",
+    formEmail: "Email",
+    formPhone: "Telefon (opcionális)",
+    formMsg:
+      "Mit szeretnél elérni a helyi AI-val? Példa: belső dokumentum asszisztens, kódolás, helyi tudásbázis",
+    formSend: "Küldés",
+    formEmailDirect: "Vagy ha szeretnéd, küldj emailt ide:",
+    formNotice:
+      "Ez a demo csak helyben jelzi a sikert. Backendre kötve érkeznek be a leadek.",
+    formThanksTitle: "Köszönöm",
+    formThanksBody: "Hamarosan válaszolok.",
+
+    footerLeft: "Holoptic Kft • Budapest",
+    backToTop: "Vissza a tetejére"
+  },
+
+  sv: {
+    langName: "Svenska",
+    navHome: "Start",
+    navPricing: "Priser",
+    navContact: "Kontakt",
+    navQuote: "Begär offert",
+    langLabel: "Språk",
+
+    heroPill1: "Privat • Offline",
+    heroPill2: "Inga API kostnader",
+    heroPill3: "EU datasuveränitet",
+    heroPill4: "Anslut och kör",
+
+    homeTitle: "Lokal AI behöver inte kosta en förmögenhet.",
+    homeLead:
+      "Kör kraftfulla AI modeller i ditt eget nätverk. Behåll känslig data lokalt, slipp löpande API kostnader och leverera nytta direkt.",
+    homeCta1: "Prata med Eddie",
+    homeCta2: "Se priser",
+    homeNote:
+      "För små och medelstora företag, jurister, redovisning, ingenjörsteam och alla som bryr sig om integritet.",
+
+    homeCardTitle: "Referensbygge (exempel)",
+    homeSpec1: "Ryzen AI Max+ 395 (16C/32T, upp till 5.1GHz)",
+    homeSpec2: "RDNA 3.5 GPU med unified memory",
+    homeSpec3: "128GB unified memory",
+    homeSpec4: "2TB NVMe SSD",
+    homePriceHw: "hårdvara (ny)",
+    homePriceSetup: "säker Linux installation och hardening",
+    homeCardFoot: "Slutpris beror på tillgång och behov.",
+
+    whyTitle: "Varför lokal AI",
+    whyLead:
+      "Lokal AI handlar om kontroll. Du bestämmer var data hamnar, vad som loggas, vem som får åtkomst och vad det kostar över tid.",
+    whyC1Title: "Integritet som standard",
+    whyC1Body:
+      "Kunddokument, avtal och intern data stannar i ditt nätverk. Inga externa tjänster krävs.",
+    whyC2Title: "Förutsägbar kostnad",
+    whyC2Body:
+      "Betala en gång för hårdvara och setup. Undvik löpande API kostnader och överraskningar.",
+    whyC3Title: "Fungerar offline",
+    whyC3Body:
+      "Perfekt för begränsade miljöer och reglerade branscher. AI fungerar även utan internet.",
+
+    modelsTitle: "Vad den kan köra (exempel)",
+    modelsLead:
+      "Med 128GB unified memory kan du köra seriösa modeller lokalt, oftast kvantiserade, inklusive starka kod och allmänna assistenter.",
+    modelsC1Title: "Kodassistenter",
+    modelsC1Body: "Kodgranskning, refaktorering och interna verktyg.",
+    modelsC2Title: "Allmänna assistenter",
+    modelsC2Body: "Intern kunskapsbas, sammanfattning och skrivhjälp.",
+    modelsC3Title: "Privat RAG",
+    modelsC3Body: "Chatta med dina egna dokument, lokalt.",
+    modelsNote:
+      "Exakt kapacitet beror på kvantisering, kontextstorlek och arbetslast. Jag rekommenderar en stabil konfiguration.",
+
+    setupTitle: "Enkel installation",
+    setupLead:
+      "Anslut maskinen till ditt lokala nätverk med en ethernet-kabel. Alla på ditt nätverk kan komma åt den via webbläsare. Systemet är isolerat från internet som standard och kan valfritt ansluta ut via VPN.",
+    setupC1Title: "Anslut till ditt nätverk",
+    setupC1Body: "Anslut via ethernet-kabel. Ingen komplex konfiguration behövs.",
+    setupC2Title: "Åtkomst från vilken enhet som helst",
+    setupC2Body: "Alla på ditt lokala nätverk kan använda den via sin webbläsare.",
+    setupC3Title: "Internet-isolerad",
+    setupC3Body: "Inte tillgänglig från internet. Valfri utgående VPN för uppdateringar.",
+
+    pricingTitle: "Priser",
+    pricingLead:
+      "Enkelt och transparent: hårdvara till självkostnad plus installation och hardening. Tillval finns.",
+    pricingP1Title: "€600 setup & säkerhet",
+    pricingP1Lead:
+      "Hardened Linux installation och en plug and play lokal AI stack.",
+    pricingP1L1: "Säker Linux installation och hardening",
+    pricingP1L2: "Nätverksklar konfiguration",
+    pricingP1L3: "Lokal AI runtime + modellhantering",
+    pricingP1L4: "Grundmonitorering + bra standardval",
+    pricingP1L5: "Överlämningsdokumentation",
+    pricingP2Title: "Cirka €3,000 hårdvara",
+    pricingP2Lead:
+      "Exempel: Ryzen AI Max+ 395, RDNA 3.5, 128GB unified memory, 2TB NVMe.",
+    pricingP2L1: "Nya komponenter",
+    pricingP2L2: "Matchad för lokal AI",
+    pricingP2L3: "Tyst och kontorsvänlig",
+    pricingP2L4: "Slutspec beror på lager",
+
+    contactTitle: "Kontakt",
+    contactLead:
+      "Berätta vad du vill köra och om du behöver helt offline drift. Jag föreslår en säker och praktisk lösning.",
+    formName: "Ditt namn",
+    formCompany: "Företag",
+    formEmail: "Email",
+    formPhone: "Telefon (valfritt)",
+    formMsg:
+      "Vad vill du uppnå med lokal AI? Exempel: dokumentassistent, kodhjälp, lokal kunskapsbas",
+    formSend: "Skicka förfrågan",
+    formEmailDirect: "Eller om du föredrar, skicka ett mail till",
+    formNotice:
+      "Den här demon visar bara ett lokalt OK. Koppla till backend för att ta emot leads.",
+    formThanksTitle: "Tack",
+    formThanksBody: "Jag återkommer så snart jag kan.",
+
+    footerLeft: "Holoptic Kft • Budapest",
+    backToTop: "Till toppen"
+  },
+  de: {
+    langName: "Deutsch",
+    navHome: "Startseite",
+    navPricing: "Preise",
+    navContact: "Kontakt",
+    navQuote: "Angebot anfordern",
+    langLabel: "Sprache",
+
+    heroPill1: "Privat • Offline",
+    heroPill2: "Keine API-Kosten",
+    heroPill3: "EU-Datensouveränität",
+    heroPill4: "Plug and Play",
+
+    homeTitle: "Lokale KI muss kein Vermögen kosten.",
+    homeLead:
+      "Führen Sie leistungsstarke KI-Modelle in Ihrem eigenen Netzwerk aus. Halten Sie sensible Daten privat, eliminieren Sie wiederkehrende API-Kosten und liefern Sie heute Mehrwert.",
+    homeCta1: "Mit Eddie sprechen",
+    homeCta2: "Preise ansehen",
+    homeNote:
+      "Entwickelt für KMUs, Anwalts- und Buchhaltungskanzleien, Ingenieurteams und alle, denen Datenschutz wichtig ist.",
+
+    homeCardTitle: "Referenzsystem (Beispiel)",
+    homeSpec1: "Ryzen AI Max+ 395 (16C/32T, bis zu 5,1 GHz)",
+    homeSpec2: "RDNA 3.5 GPU mit Unified Memory",
+    homeSpec3: "128 GB Unified Memory",
+    homeSpec4: "2 TB NVMe SSD",
+    homePriceHw: "Hardware (neu)",
+    homePriceSetup: "sichere Linux-Installation & Härtung",
+    homeCardFoot: "Der endgültige Preis hängt von Verfügbarkeit und Ihren Anforderungen ab.",
+
+    whyTitle: "Warum lokale KI",
+    whyLead:
+      "Bei lokaler KI geht es um Kontrolle. Sie entscheiden, wohin Daten gehen, was protokolliert wird, wer Zugriff auf das System hat und was es langfristig kostet.",
+    whyC1Title: "Datenschutz standardmäßig",
+    whyC1Body:
+      "Halten Sie Kundendokumente, Verträge und interne Daten in Ihrem eigenen Netzwerk. Keine externen Dienste erforderlich.",
+    whyC2Title: "Vorhersehbare Kosten",
+    whyC2Body:
+      "Einmalige Zahlung für Hardware und Einrichtung. Vermeiden Sie wiederkehrende API-Rechnungen, Token-Limits oder Preisüberraschungen.",
+    whyC3Title: "Funktioniert offline",
+    whyC3Body:
+      "Ideal für eingeschränkte Umgebungen und regulierte Branchen. Ihre KI funktioniert auch ohne Internet.",
+
+    modelsTitle: "Was es ausführen kann (Beispiele)",
+    modelsLead:
+      "Mit 128 GB Unified Memory können Sie ernsthafte Modelle lokal ausführen, typischerweise in quantisierter Form, einschließlich starker Coding- und allgemeiner Assistenten.",
+    modelsC1Title: "Coding-Assistenten",
+    modelsC1Body: "Ideal für Code-Review, Refactoring und interne Tools.",
+    modelsC2Title: "Allgemeine Assistenten",
+    modelsC2Body: "Gut für interne Wissensdatenbanken, Zusammenfassungen und Schreiben.",
+    modelsC3Title: "Private RAG",
+    modelsC3Body: "Chatten Sie mit Ihren eigenen Dokumenten, während alles vor Ort bleibt.",
+    modelsNote:
+      "Die genaue Eignung hängt von Quantisierungsstufe, Kontextgröße und Arbeitslast ab. Ich empfehle eine stabile Konfiguration für Ihren Anwendungsfall.",
+
+    setupTitle: "Einfache Einrichtung",
+    setupLead:
+      "Verbinden Sie die Maschine mit einem Ethernet-Kabel mit Ihrem lokalen Netzwerk. Jeder in Ihrem Netzwerk kann über einen Webbrowser darauf zugreifen. Das System ist standardmäßig vom Internet isoliert und kann optional über VPN nach außen verbinden.",
+    setupC1Title: "An Ihr Netzwerk anschließen",
+    setupC1Body: "Verbindung über Ethernet-Kabel. Keine komplexe Konfiguration erforderlich.",
+    setupC2Title: "Zugriff von jedem Gerät",
+    setupC2Body: "Jeder in Ihrem lokalen Netzwerk kann es über seinen Browser nutzen.",
+    setupC3Title: "Internet-isoliert",
+    setupC3Body: "Nicht aus dem Internet erreichbar. Optionales ausgehendes VPN für Updates.",
+
+    pricingTitle: "Preise",
+    pricingLead:
+      "Einfach und transparent: Hardware zum Selbstkostenpreis plus Einrichtung und Härtung. Optionale Zusatzleistungen verfügbar.",
+    pricingP1Title: "€600 Einrichtung & Sicherheit",
+    pricingP1Lead:
+      "Beinhaltet eine gehärtete Linux-Installation und einen Plug-and-Play-lokalen KI-Stack.",
+    pricingP1L1: "Sichere Linux-Installation & Härtung",
+    pricingP1L2: "Netzwerkbereite Konfiguration",
+    pricingP1L3: "Lokale KI-Laufzeitumgebung + Modell-Laden",
+    pricingP1L4: "Basis-Monitoring + sinnvolle Standardeinstellungen",
+    pricingP1L5: "Übergabedokumentation",
+    pricingP2Title: "Ca. €3.000 Hardware",
+    pricingP2Lead:
+      "Beispiel: Ryzen AI Max+ 395, RDNA 3.5, 128 GB Unified Memory, 2 TB NVMe.",
+    pricingP2L1: "Brandneue Komponenten",
+    pricingP2L2: "Abgestimmt auf lokale KI-Workloads",
+    pricingP2L3: "Leise und bürofreundlich",
+    pricingP2L4: "Endgültige Spezifikation hängt vom Lagerbestand ab",
+
+    contactTitle: "Kontakt",
+    contactLead:
+      "Sagen Sie mir, was Sie ausführen möchten und ob Sie vollständig offline arbeiten müssen. Ich schlage eine sichere, praktische Lösung vor.",
+    formName: "Ihr Name",
+    formCompany: "Firma",
+    formEmail: "E-Mail",
+    formPhone: "Telefon (optional)",
+    formMsg:
+      "Was möchten Sie mit lokaler KI erreichen? Beispiel: interner Dokumentenassistent, Coding-Hilfe, lokale Wissensdatenbank",
+    formSend: "Anfrage senden",
+    formEmailDirect: "Oder wenn Sie möchten, senden Sie eine E-Mail an",
+    formNotice:
+      "Diese Demo zeigt nur eine lokale Erfolgsmeldung. Verbinden Sie sie mit Ihrem Backend, um Leads zu erhalten.",
+    formThanksTitle: "Danke",
+    formThanksBody: "Ich melde mich so schnell wie möglich bei Ihnen.",
+
+    footerLeft: "Holoptic Kft • Budapest",
+    backToTop: "Nach oben"
+  },
+  fr: {
+    langName: "Français",
+    navHome: "Accueil",
+    navPricing: "Tarifs",
+    navContact: "Contact",
+    navQuote: "Demander un devis",
+    langLabel: "Langue",
+
+    heroPill1: "Privé • Hors ligne",
+    heroPill2: "Pas de frais d'API",
+    heroPill3: "Souveraineté des données UE",
+    heroPill4: "Plug and play",
+
+    homeTitle: "L'IA locale ne coûte pas une fortune.",
+    homeLead:
+      "Exécutez des modèles d'IA puissants dans votre propre réseau. Gardez les données sensibles privées, éliminez les coûts d'API récurrents et livrez de la valeur dès aujourd'hui.",
+    homeCta1: "Parler à Eddie",
+    homeCta2: "Voir les tarifs",
+    homeNote:
+      "Conçu pour les PME, les cabinets juridiques et comptables, les équipes d'ingénieurs et tous ceux qui se soucient de la confidentialité.",
+
+    homeCardTitle: "Configuration de référence (exemple)",
+    homeSpec1: "Ryzen AI Max+ 395 (16C/32T, jusqu'à 5,1 GHz)",
+    homeSpec2: "GPU RDNA 3.5 avec mémoire unifiée",
+    homeSpec3: "128 Go de mémoire unifiée",
+    homeSpec4: "SSD NVMe 2 To",
+    homePriceHw: "matériel (neuf)",
+    homePriceSetup: "installation Linux sécurisée et durcissement",
+    homeCardFoot: "Le prix final dépend de la disponibilité et de vos besoins.",
+
+    whyTitle: "Pourquoi l'IA locale",
+    whyLead:
+      "L'IA locale, c'est le contrôle. Vous décidez où vont les données, ce qui est enregistré, qui peut accéder au système et ce que cela coûte dans le temps.",
+    whyC1Title: "Confidentialité par défaut",
+    whyC1Body:
+      "Gardez les documents clients, les contrats et les données internes dans votre propre réseau. Aucun service externe requis.",
+    whyC2Title: "Coût prévisible",
+    whyC2Body:
+      "Payez une fois pour le matériel et la configuration. Évitez les factures d'API récurrentes, les limites de jetons ou les surprises de prix.",
+    whyC3Title: "Fonctionne hors ligne",
+    whyC3Body:
+      "Idéal pour les environnements restreints et les industries réglementées. Votre IA continue de fonctionner même sans Internet.",
+
+    modelsTitle: "Ce qu'il peut exécuter (exemples)",
+    modelsLead:
+      "Avec 128 Go de mémoire unifiée, vous pouvez exécuter des modèles sérieux localement, généralement sous forme quantifiée, y compris de puissants assistants de codage et généraux.",
+    modelsC1Title: "Assistants de codage",
+    modelsC1Body: "Idéal pour la revue de code, le refactoring et les outils internes.",
+    modelsC2Title: "Assistants généraux",
+    modelsC2Body: "Bon pour les bases de connaissances internes, la synthèse et l'écriture.",
+    modelsC3Title: "RAG privé",
+    modelsC3Body: "Discutez avec vos propres documents tout en gardant tout sur site.",
+    modelsNote:
+      "L'adéquation exacte dépend du niveau de quantification, de la taille du contexte et de la charge de travail. Je recommande une configuration stable pour votre cas d'usage.",
+
+    setupTitle: "Configuration simple",
+    setupLead:
+      "Connectez la machine à votre réseau local avec un câble ethernet. Toute personne sur votre réseau peut y accéder via un navigateur web. Le système est isolé d'Internet par défaut et peut éventuellement se connecter via VPN.",
+    setupC1Title: "Branchez sur votre réseau",
+    setupC1Body: "Connexion par câble ethernet. Aucune configuration complexe nécessaire.",
+    setupC2Title: "Accès depuis n'importe quel appareil",
+    setupC2Body: "Toute personne sur votre réseau local peut l'utiliser via son navigateur.",
+    setupC3Title: "Isolé d'Internet",
+    setupC3Body: "Non accessible depuis Internet. VPN sortant optionnel pour les mises à jour.",
+
+    pricingTitle: "Tarifs",
+    pricingLead:
+      "Simple et transparent : matériel au prix coûtant, plus installation et durcissement. Options supplémentaires disponibles.",
+    pricingP1Title: "600 € installation et sécurité",
+    pricingP1Lead:
+      "Comprend une installation Linux durcie et une pile d'IA locale plug and play.",
+    pricingP1L1: "Installation Linux sécurisée et durcissement",
+    pricingP1L2: "Configuration prête pour le réseau",
+    pricingP1L3: "Runtime d'IA local + chargement de modèles",
+    pricingP1L4: "Surveillance de base + paramètres par défaut sensés",
+    pricingP1L5: "Documentation de transfert",
+    pricingP2Title: "Environ 3 000 € de matériel",
+    pricingP2Lead:
+      "Exemple : Ryzen AI Max+ 395, RDNA 3.5, 128 Go de mémoire unifiée, 2 To NVMe.",
+    pricingP2L1: "Composants neufs",
+    pricingP2L2: "Adaptés aux charges de travail d'IA locale",
+    pricingP2L3: "Silencieux et adapté au bureau",
+    pricingP2L4: "Les spécifications finales dépendent du stock",
+
+    contactTitle: "Contact",
+    contactLead:
+      "Dites-moi ce que vous voulez exécuter et si vous avez besoin d'un fonctionnement entièrement hors ligne. Je proposerai une solution sécurisée et pratique.",
+    formName: "Votre nom",
+    formCompany: "Entreprise",
+    formEmail: "E-mail",
+    formPhone: "Téléphone (optionnel)",
+    formMsg:
+      "Que voulez-vous accomplir avec l'IA locale ? Exemple : assistant de documents internes, aide au codage, base de connaissances sur site",
+    formSend: "Envoyer la demande",
+    formEmailDirect: "Ou si vous préférez, envoyez un e-mail à",
+    formNotice:
+      "Cette démo affiche uniquement un message de succès local. Connectez-la à votre backend pour recevoir des prospects.",
+    formThanksTitle: "Merci",
+    formThanksBody: "Je vous répondrai dès que possible.",
+
+    footerLeft: "Holoptic Kft • Budapest",
+    backToTop: "Retour en haut"
+  },
+  it: {
+    langName: "Italiano",
+    navHome: "Home",
+    navPricing: "Prezzi",
+    navContact: "Contatto",
+    navQuote: "Richiedi preventivo",
+    langLabel: "Lingua",
+
+    heroPill1: "Privato • Offline",
+    heroPill2: "Nessun costo API",
+    heroPill3: "Sovranità dei dati UE",
+    heroPill4: "Plug and play",
+
+    homeTitle: "L'IA locale non deve costare una fortuna.",
+    homeLead:
+      "Esegui modelli di IA potenti all'interno della tua rete. Mantieni i dati sensibili privati, elimina i costi API ricorrenti e fornisci valore oggi stesso.",
+    homeCta1: "Parla con Eddie",
+    homeCta2: "Vedi i prezzi",
+    homeNote:
+      "Progettato per PMI, studi legali e contabili, team di ingegneri e chiunque si preoccupi della privacy.",
+
+    homeCardTitle: "Configurazione di riferimento (esempio)",
+    homeSpec1: "Ryzen AI Max+ 395 (16C/32T, fino a 5,1 GHz)",
+    homeSpec2: "GPU RDNA 3.5 con memoria unificata",
+    homeSpec3: "128 GB di memoria unificata",
+    homeSpec4: "SSD NVMe da 2 TB",
+    homePriceHw: "hardware (nuovo)",
+    homePriceSetup: "installazione Linux sicura e hardening",
+    homeCardFoot: "Il prezzo finale dipende dalla disponibilità e dalle tue esigenze.",
+
+    whyTitle: "Perché l'IA locale",
+    whyLead:
+      "L'IA locale riguarda il controllo. Tu decidi dove vanno i dati, cosa viene registrato, chi può accedere al sistema e quanto costa nel tempo.",
+    whyC1Title: "Privacy per impostazione predefinita",
+    whyC1Body:
+      "Mantieni documenti dei clienti, contratti e dati interni all'interno della tua rete. Nessun servizio esterno richiesto.",
+    whyC2Title: "Costo prevedibile",
+    whyC2Body:
+      "Paga una volta per hardware e configurazione. Evita fatture API ricorrenti, limiti di token o sorprese sui prezzi.",
+    whyC3Title: "Funziona offline",
+    whyC3Body:
+      "Ideale per ambienti ristretti e settori regolamentati. La tua IA continua a funzionare anche senza Internet.",
+
+    modelsTitle: "Cosa può eseguire (esempi)",
+    modelsLead:
+      "Con 128 GB di memoria unificata puoi eseguire modelli seri localmente, tipicamente in forma quantizzata, inclusi potenti assistenti di codifica e generali.",
+    modelsC1Title: "Assistenti di codifica",
+    modelsC1Body: "Ottimo per revisione del codice, refactoring e strumenti interni.",
+    modelsC2Title: "Assistenti generali",
+    modelsC2Body: "Buono per basi di conoscenza interne, sintesi e scrittura.",
+    modelsC3Title: "RAG privato",
+    modelsC3Body: "Chatta con i tuoi documenti mantenendo tutto on-premise.",
+    modelsNote:
+      "L'idoneità esatta dipende dal livello di quantizzazione, dimensione del contesto e carico di lavoro. Raccomando una configurazione stabile per il tuo caso d'uso.",
+
+    setupTitle: "Configurazione semplice",
+    setupLead:
+      "Collega la macchina alla tua rete locale con un cavo ethernet. Chiunque sulla tua rete può accedervi tramite browser web. Il sistema è isolato da Internet per impostazione predefinita e può opzionalmente connettersi in uscita tramite VPN.",
+    setupC1Title: "Collega alla tua rete",
+    setupC1Body: "Connessione tramite cavo ethernet. Nessuna configurazione complessa necessaria.",
+    setupC2Title: "Accesso da qualsiasi dispositivo",
+    setupC2Body: "Chiunque sulla tua rete locale può usarlo tramite il proprio browser.",
+    setupC3Title: "Isolato da Internet",
+    setupC3Body: "Non accessibile da Internet. VPN in uscita opzionale per aggiornamenti.",
+
+    pricingTitle: "Prezzi",
+    pricingLead:
+      "Semplice e trasparente: hardware a prezzo di costo, più installazione e hardening. Opzioni aggiuntive disponibili.",
+    pricingP1Title: "€600 installazione e sicurezza",
+    pricingP1Lead:
+      "Include un'installazione Linux hardened e uno stack di IA locale plug and play.",
+    pricingP1L1: "Installazione Linux sicura e hardening",
+    pricingP1L2: "Configurazione pronta per la rete",
+    pricingP1L3: "Runtime IA locale + caricamento modelli",
+    pricingP1L4: "Monitoraggio di base + impostazioni predefinite sensate",
+    pricingP1L5: "Documentazione di consegna",
+    pricingP2Title: "Circa €3.000 di hardware",
+    pricingP2Lead:
+      "Esempio: Ryzen AI Max+ 395, RDNA 3.5, 128 GB memoria unificata, 2 TB NVMe.",
+    pricingP2L1: "Componenti nuovi di zecca",
+    pricingP2L2: "Adattati per carichi di lavoro IA locali",
+    pricingP2L3: "Silenzioso e adatto all'ufficio",
+    pricingP2L4: "Le specifiche finali dipendono dalla disponibilità",
+
+    contactTitle: "Contatto",
+    contactLead:
+      "Dimmi cosa vuoi eseguire e se hai bisogno di un funzionamento completamente offline. Proporrò una soluzione sicura e pratica.",
+    formName: "Il tuo nome",
+    formCompany: "Azienda",
+    formEmail: "Email",
+    formPhone: "Telefono (opzionale)",
+    formMsg:
+      "Cosa vuoi ottenere con l'IA locale? Esempio: assistente documenti interni, aiuto nella codifica, base di conoscenza on-premise",
+    formSend: "Invia richiesta",
+    formEmailDirect: "Oppure, se preferisci, invia un'email a",
+    formNotice:
+      "Questa demo mostra solo un messaggio di successo locale. Collegala al tuo backend per ricevere lead.",
+    formThanksTitle: "Grazie",
+    formThanksBody: "Ti risponderò il prima possibile.",
+
+    footerLeft: "Holoptic Kft • Budapest",
+    backToTop: "Torna su"
+  },
+  es: {
+    langName: "Español",
+    navHome: "Inicio",
+    navPricing: "Precios",
+    navContact: "Contacto",
+    navQuote: "Solicitar presupuesto",
+    langLabel: "Idioma",
+
+    heroPill1: "Privado • Sin conexión",
+    heroPill2: "Sin costos de API",
+    heroPill3: "Soberanía de datos UE",
+    heroPill4: "Plug and play",
+
+    homeTitle: "IA local que no cuesta una fortuna.",
+    homeLead:
+      "Ejecuta modelos de IA potentes dentro de tu propia red. Mantén los datos sensibles privados, elimina los costos recurrentes de API y entrega valor hoy mismo.",
+    homeCta1: "Hablar con Eddie",
+    homeCta2: "Ver precios",
+    homeNote:
+      "Diseñado para PYMEs, despachos legales y contables, equipos de ingeniería y cualquiera que se preocupe por la privacidad.",
+
+    homeCardTitle: "Configuración de referencia (ejemplo)",
+    homeSpec1: "Ryzen AI Max+ 395 (16C/32T, hasta 5,1 GHz)",
+    homeSpec2: "GPU RDNA 3.5 con memoria unificada",
+    homeSpec3: "128 GB de memoria unificada",
+    homeSpec4: "SSD NVMe de 2 TB",
+    homePriceHw: "hardware (nuevo)",
+    homePriceSetup: "instalación Linux segura y hardening",
+    homeCardFoot: "El precio final depende de la disponibilidad y tus requisitos.",
+
+    whyTitle: "Por qué IA local",
+    whyLead:
+      "La IA local se trata de control. Tú decides a dónde van los datos, qué se registra, quién puede acceder al sistema y cuánto cuesta con el tiempo.",
+    whyC1Title: "Privacidad por defecto",
+    whyC1Body:
+      "Mantén documentos de clientes, contratos y datos internos dentro de tu propia red. No se requieren servicios externos.",
+    whyC2Title: "Costo predecible",
+    whyC2Body:
+      "Paga una vez por hardware y configuración. Evita facturas recurrentes de API, límites de tokens o sorpresas de precios.",
+    whyC3Title: "Funciona sin conexión",
+    whyC3Body:
+      "Ideal para entornos restringidos e industrias reguladas. Tu IA sigue funcionando incluso sin Internet.",
+
+    setupTitle: "Configuración simple",
+    setupLead:
+      "Conecta la máquina a tu red local con un cable ethernet. Cualquiera en tu red puede acceder a través de un navegador web. El sistema está aislado de Internet por defecto y puede conectarse opcionalmente mediante VPN.",
+    setupC1Title: "Conecta a tu red",
+    setupC1Body: "Conexión por cable ethernet. No se necesita configuración compleja.",
+    setupC2Title: "Acceso desde cualquier dispositivo",
+    setupC2Body: "Cualquiera en tu red local puede usarlo a través de su navegador.",
+    setupC3Title: "Aislado de Internet",
+    setupC3Body: "No accesible desde Internet. VPN saliente opcional para actualizaciones.",
+
+    modelsTitle: "Qué puede ejecutar (ejemplos)",
+    modelsLead:
+      "Con 128 GB de memoria unificada puedes ejecutar modelos serios localmente, típicamente en forma cuantizada, incluyendo potentes asistentes de codificación y generales.",
+    modelsC1Title: "Asistentes de codificación",
+    modelsC1Body: "Ideal para revisión de código, refactorización y herramientas internas.",
+    modelsC2Title: "Asistentes generales",
+    modelsC2Body: "Bueno para bases de conocimiento internas, resúmenes y escritura.",
+    modelsC3Title: "RAG privado",
+    modelsC3Body: "Chatea con tus propios documentos manteniendo todo en las instalaciones.",
+    modelsNote:
+      "La idoneidad exacta depende del nivel de cuantización, tamaño del contexto y carga de trabajo. Recomiendo una configuración estable para tu caso de uso.",
+
+    pricingTitle: "Precios",
+    pricingLead:
+      "Simple y transparente: hardware a precio de costo, más instalación y hardening. Opciones adicionales disponibles.",
+    pricingP1Title: "€600 instalación y seguridad",
+    pricingP1Lead:
+      "Incluye una instalación Linux endurecida y un stack de IA local plug and play.",
+    pricingP1L1: "Instalación Linux segura y hardening",
+    pricingP1L2: "Configuración lista para red",
+    pricingP1L3: "Runtime de IA local + carga de modelos",
+    pricingP1L4: "Monitoreo básico + configuraciones predeterminadas sensatas",
+    pricingP1L5: "Documentación de entrega",
+    pricingP2Title: "Aproximadamente €3.000 de hardware",
+    pricingP2Lead:
+      "Ejemplo: Ryzen AI Max+ 395, RDNA 3.5, 128 GB memoria unificada, 2 TB NVMe.",
+    pricingP2L1: "Componentes nuevos",
+    pricingP2L2: "Adaptados para cargas de trabajo de IA local",
+    pricingP2L3: "Silencioso y adecuado para oficina",
+    pricingP2L4: "Las especificaciones finales dependen del stock",
+
+    contactTitle: "Contacto",
+    contactLead:
+      "Dime qué quieres ejecutar y si necesitas operación completamente sin conexión. Propondré una solución segura y práctica.",
+    formName: "Tu nombre",
+    formCompany: "Empresa",
+    formEmail: "Email",
+    formPhone: "Teléfono (opcional)",
+    formMsg:
+      "¿Qué quieres lograr con IA local? Ejemplo: asistente de documentos internos, ayuda de codificación, base de conocimiento en las instalaciones",
+    formSend: "Enviar consulta",
+    formEmailDirect: "O si prefieres, envía un email a",
+    formNotice:
+      "Esta demo solo muestra un mensaje de éxito local. Conéctala a tu backend para recibir leads.",
+    formThanksTitle: "Gracias",
+    formThanksBody: "Te responderé lo antes posible.",
+
+    footerLeft: "Holoptic Kft • Budapest",
+    backToTop: "Volver arriba"
+  }
+};

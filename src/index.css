@@ -1,0 +1,7 @@
+@import url('./styles.css');
+
+body.home {
+  background:
+    radial-gradient(900px 520px at 50% 115%, rgba(125,211,252,0.10), transparent 60%),
+    var(--bg);
+}
