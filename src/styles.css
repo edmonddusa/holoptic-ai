@@ -260,6 +260,26 @@ h1, h2 { font-family: var(--serif); letter-spacing: -0.04em; }
 .section-dark .card p { color: #a9bac5; }
 .section-dark .card-number { color: var(--gold); }
 
+/* Dot wave behind "Why local AI" (src/components/WaveField.jsx, copied from
+   holoptic.org). It follows the pointer; the text keeps a cream halo. */
+.section-wave { position: relative; isolation: isolate; }
+.section-wave .section-heading h2,
+.section-wave .section-heading > p {
+  text-shadow: 0 0 3px #f6f3ed, 0 0 8px #f6f3ed, 0 0 14px #f6f3ed;
+}
+.section-wave-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 560px;
+  display: block;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 80%, transparent 100%);
+}
+
 /* ---------- Home hero ---------- */
 
 .hero {

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../context/I18nContext';
+import WaveField from '../components/WaveField';
 
 const MODEL_EXAMPLES = [
   ['DeepSeek Coder', 'Qwen2.5 Coder', 'Llama code tuned'],
@@ -102,7 +103,8 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="section section-light" id="why">
+      <section className="section section-light section-wave" id="why">
+        <WaveField className="section-wave-canvas" tone="light" />
         <div className="container">
           <SectionHeading number="01" title={t('whyTitle')} lead={t('whyLead')} />
           <Cards t={t} prefix="why" />
