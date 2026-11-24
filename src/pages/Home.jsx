@@ -1,154 +1,136 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../context/I18nContext';
 
+const MODEL_EXAMPLES = [
+  ['DeepSeek Coder', 'Qwen2.5 Coder', 'Llama code tuned'],
+  ['Llama 3', 'Qwen2.5', 'Mistral / Mixtral'],
+  ['Local embeddings', 'Vector search', 'Role based access'],
+];
+
+function SectionHeading({ number, title, lead }) {
+  return (
+    <div className="section-heading">
+      <div>
+        <p className="kicker">{number}</p>
+        <h2>{title}</h2>
+      </div>
+      <p>{lead}</p>
+    </div>
+  );
+}
+
+function Cards({ t, prefix, tags }) {
+  return (
+    <div className="card-grid">
+      {[1, 2, 3].map((n, i) => (
+        <article className="card" key={n}>
+          <div className="card-number">0{n}</div>
+          <h3>{t(`${prefix}C${n}Title`)}</h3>
+          <p>{t(`${prefix}C${n}Body`)}</p>
+          {tags && (
+            <ul className="card-tags">
+              {tags[i].map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export default function Home() {
   const { t } = useI18n();
 
   return (
-    <main className="container">
+    <main>
       <header className="hero" id="top">
-        <div className="hero-grid">
+        <div className="hero-lines" aria-hidden="true" />
+        <div className="container hero-grid">
           <div>
-            <div className="pill-row">
-              <div className="pill">{t('heroPill1')}</div>
-              <div className="pill">{t('heroPill2')}</div>
-              <div className="pill">{t('heroPill3')}</div>
-              <div className="pill">{t('heroPill4')}</div>
-            </div>
-
-            <h1 className="headline">{t('homeTitle')}</h1>
-            <p className="subhead">{t('homeLead')}</p>
-
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', margin: '22px 0 6px' }}>
-              <Link to="/contact" className="btn primary">{t('homeCta1')}</Link>
-              <Link to="/pricing" className="btn">{t('homeCta2')}</Link>
-            </div>
-            <p className="subhead" style={{ fontSize: '12px', marginTop: '10px' }}>
-              {t('homeNote')}
+            <p className="eyebrow rise">
+              <span className="eyebrow-line" />
+              Holoptic Private AI
             </p>
+            <h1 className="rise rise-2">{t('homeTitle')}</h1>
+            <p className="hero-lead rise rise-3">{t('homeLead')}</p>
+
+            <div className="hero-actions rise rise-4">
+              <Link to="/contact" className="button button-gold">
+                {t('homeCta1')} <span aria-hidden="true">→</span>
+              </Link>
+              <Link to="/pricing" className="button button-outline">
+                {t('homeCta2')}
+              </Link>
+            </div>
+
+            <ul className="hero-tags rise rise-4">
+              <li>{t('heroPill1')}</li>
+              <li>{t('heroPill2')}</li>
+              <li>{t('heroPill3')}</li>
+              <li>{t('heroPill4')}</li>
+            </ul>
           </div>
 
-          <aside className="card" aria-label="Hardware package">
-            <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-              <div style={{ flex: 1 }}>
-                <h3>{t('homeCardTitle')}</h3>
-                <ul className="spec">
-                  <li>{t('homeSpec1')}</li>
-                  <li>{t('homeSpec2')}</li>
-                  <li>{t('homeSpec3')}</li>
-                  <li>{t('homeSpec4')}</li>
-                </ul>
-
-                <table style={{ width: '100%', marginTop: '12px', fontSize: '14px' }}>
-                  <tbody>
-                    <tr>
-                      <td style={{ fontWeight: 'bold', fontSize: '20px', paddingRight: '12px', verticalAlign: 'top', whiteSpace: 'nowrap' }}>~€3,000</td>
-                      <td style={{ color: 'var(--muted)', fontSize: '13px', verticalAlign: 'top' }}>{t('homePriceHw')}</td>
-                    </tr>
-                    <tr>
-                      <td style={{ fontWeight: 'bold', fontSize: '20px', paddingRight: '12px', paddingTop: '8px', verticalAlign: 'top', whiteSpace: 'nowrap' }}>+€600</td>
-                      <td style={{ color: 'var(--muted)', fontSize: '13px', paddingTop: '8px', verticalAlign: 'top' }}>{t('homePriceSetup')}</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <p className="subhead" style={{ fontSize: '12px', marginTop: '10px' }}>
-                  {t('homeCardFoot')}
-                </p>
+          <aside className="spec-card rise rise-3" aria-label={t('homeCardTitle')}>
+            <div className="spec-head">
+              <div>
+                <p className="kicker">AI PC</p>
+                <h2>{t('homeCardTitle')}</h2>
               </div>
-              <img 
-                src="/assets/hardware.webp" 
-                alt="Minisforum AI PC" 
-                style={{ 
-                  width: '120px', 
-                  height: 'auto',
-                  objectFit: 'contain',
-                  flexShrink: 0
-                }} 
-              />
+              <img src="/assets/hardware.webp" alt="Minisforum AI PC" />
             </div>
+            <ul className="spec-list">
+              <li>{t('homeSpec1')}</li>
+              <li>{t('homeSpec2')}</li>
+              <li>{t('homeSpec3')}</li>
+              <li>{t('homeSpec4')}</li>
+            </ul>
+            <div className="spec-prices">
+              <div>
+                <strong>~€3,000</strong>
+                <span>{t('homePriceHw')}</span>
+              </div>
+              <div>
+                <strong>+€600</strong>
+                <span>{t('homePriceSetup')}</span>
+              </div>
+            </div>
+            <p className="spec-foot">{t('homeCardFoot')}</p>
           </aside>
         </div>
       </header>
 
-      <section className="section" id="why">
-        <h2 className="section-title">{t('whyTitle')}</h2>
-        <p className="section-lead">{t('whyLead')}</p>
-
-        <div className="grid-3">
-          <div className="card">
-            <h4>{t('whyC1Title')}</h4>
-            <p>{t('whyC1Body')}</p>
-          </div>
-          <div className="card">
-            <h4>{t('whyC2Title')}</h4>
-            <p>{t('whyC2Body')}</p>
-          </div>
-          <div className="card">
-            <h4>{t('whyC3Title')}</h4>
-            <p>{t('whyC3Body')}</p>
-          </div>
+      <section className="section section-light" id="why">
+        <div className="container">
+          <SectionHeading number="01" title={t('whyTitle')} lead={t('whyLead')} />
+          <Cards t={t} prefix="why" />
         </div>
       </section>
 
-      <section className="section" id="setup">
-        <h2 className="section-title">{t('setupTitle')}</h2>
-        <p className="section-lead">{t('setupLead')}</p>
-
-        <div className="grid-3">
-          <div className="card">
-            <h4>{t('setupC1Title')}</h4>
-            <p>{t('setupC1Body')}</p>
-          </div>
-          <div className="card">
-            <h4>{t('setupC2Title')}</h4>
-            <p>{t('setupC2Body')}</p>
-          </div>
-          <div className="card">
-            <h4>{t('setupC3Title')}</h4>
-            <p>{t('setupC3Body')}</p>
-          </div>
+      <section className="section section-dark" id="setup">
+        <div className="container">
+          <SectionHeading number="02" title={t('setupTitle')} lead={t('setupLead')} />
+          <Cards t={t} prefix="setup" />
         </div>
       </section>
 
-      <section className="section" id="models">
-        <h2 className="section-title">{t('modelsTitle')}</h2>
-        <p className="section-lead">{t('modelsLead')}</p>
-
-        <div className="grid-3">
-          <div className="card">
-            <h4>{t('modelsC1Title')}</h4>
-            <p>{t('modelsC1Body')}</p>
-            <ul className="list">
-              <li>DeepSeek Coder (family)</li>
-              <li>Qwen2.5 Coder (family)</li>
-              <li>Llama code tuned variants</li>
-            </ul>
-          </div>
-
-          <div className="card">
-            <h4>{t('modelsC2Title')}</h4>
-            <p>{t('modelsC2Body')}</p>
-            <ul className="list">
-              <li>Llama 3 (family)</li>
-              <li>Qwen2.5 (family)</li>
-              <li>Mistral or Mixtral (family)</li>
-            </ul>
-          </div>
-
-          <div className="card">
-            <h4>{t('modelsC3Title')}</h4>
-            <p>{t('modelsC3Body')}</p>
-            <ul className="list">
-              <li>Local embeddings</li>
-              <li>Vector search</li>
-              <li>Role based access</li>
-            </ul>
-          </div>
+      <section className="section section-light" id="models">
+        <div className="container">
+          <SectionHeading number="03" title={t('modelsTitle')} lead={t('modelsLead')} />
+          <Cards t={t} prefix="models" tags={MODEL_EXAMPLES} />
+          <p className="section-note">{t('modelsNote')}</p>
         </div>
+      </section>
 
-        <p className="subhead" style={{ fontSize: '12px', marginTop: '12px' }}>
-          {t('modelsNote')}
-        </p>
+      <section className="cta-section">
+        <div className="container cta-inner">
+          <p>{t('homeNote')}</p>
+          <Link to="/contact" className="button button-gold">
+            {t('navQuote')} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </section>
     </main>
   );

@@ -1,13 +1,81 @@
 import { Link, useLocation } from 'react-router-dom';
-import { useI18n } from '../context/I18nContext';
 import { useState, useRef, useEffect } from 'react';
+import { useI18n } from '../context/I18nContext';
+import { translations } from '../i18n/translations';
 import Emblem from './Emblem';
 
-export default function Header() {
+const LANGUAGES = ['en', 'hu', 'sv', 'de', 'fr', 'it', 'es'];
+
+// Language menu, styled like the one on holoptic.org. The language is not in
+// the URL here: choosing one redraws the current page in place.
+function LanguageMenu() {
   const { t, lang, setLang } = useI18n();
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e) => {
+      if (!ref.current?.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        ref.current?.querySelector('.lang-toggle')?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className={`lang-switch${open ? ' is-open' : ''}`} ref={ref}>
+      <button
+        type="button"
+        className="lang-toggle"
+        aria-expanded={open}
+        aria-controls="lang-menu"
+        aria-label={`${t('langLabel')}: ${translations[lang].langName}`}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <svg className="lang-globe" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5" />
+          <path d="M1.5 8h13M8 1.5c2 2 2.8 4.2 2.8 6.5S10 12.5 8 14.5M8 1.5C6 3.5 5.2 5.7 5.2 8S6 12.5 8 14.5" />
+        </svg>
+        <span>{lang.toUpperCase()}</span>
+        <svg className="lang-caret" viewBox="0 0 10 6" aria-hidden="true">
+          <path d="M1 1l4 4 4-4" />
+        </svg>
+      </button>
+      <ul id="lang-menu" className="lang-menu" aria-label={t('langLabel')}>
+        {LANGUAGES.map((code) => (
+          <li key={code}>
+            <button
+              type="button"
+              lang={code}
+              aria-current={code === lang ? 'true' : undefined}
+              onClick={() => {
+                setLang(code);
+                setOpen(false);
+              }}
+            >
+              <span className="lang-code">{code.toUpperCase()}</span>
+              <span>{translations[code].langName}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function Header() {
+  const { t } = useI18n();
   const location = useLocation();
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef(null);
   const topbarRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
 
@@ -34,36 +102,10 @@ export default function Header() {
     };
   }, []);
 
-  const isActive = (path) => location.pathname === path;
-
-  const languages = [
-    { code: 'en', label: 'EN' },
-    { code: 'hu', label: 'HU' },
-    { code: 'sv', label: 'SV' },
-    { code: 'de', label: 'DE' },
-    { code: 'fr', label: 'FR' },
-    { code: 'it', label: 'IT' },
-    { code: 'es', label: 'ES' },
-  ];
-
-  useEffect(() => {
-    const handleClickOutside = (event) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setIsOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  const handleLanguageSelect = (code) => {
-    setLang(code);
-    setIsOpen(false);
-  };
+  const navClass = (path) => `nav-link${location.pathname === path ? ' active' : ''}`;
 
   return (
-    <div ref={topbarRef} className={`topbar${scrolled ? ' is-scrolled' : ''}`} style={{ position: 'sticky', top: 0, zIndex: 50, backdropFilter: 'blur(10px)', background: 'rgba(11,15,20,0.65)' }}>
+    <div ref={topbarRef} className={`topbar${scrolled ? ' is-scrolled' : ''}`}>
       <div className="topbar-inner">
         <Link to="/" className="brand" aria-label="Holoptic Private AI home">
           <Emblem intro />
@@ -73,77 +115,20 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav>
-          <Link to="/" className={isActive('/') ? 'active' : ''}>
+        <nav className="nav">
+          <Link to="/" className={navClass('/')}>
             {t('navHome')}
           </Link>
-          <Link to="/pricing" className={isActive('/pricing') ? 'active' : ''}>
+          <Link to="/pricing" className={navClass('/pricing')}>
             {t('navPricing')}
           </Link>
-          <Link to="/contact" className={isActive('/contact') ? 'active' : ''}>
+          <Link to="/contact" className={navClass('/contact')}>
             {t('navContact')}
           </Link>
-          <Link to="/contact" className="btn primary">
+          <Link to="/contact" className="nav-quote">
             {t('navQuote')}
           </Link>
-
-          <div 
-            ref={dropdownRef}
-            className="lang" 
-            aria-label="Language switcher"
-            onClick={() => setIsOpen(!isOpen)}
-            style={{ cursor: 'pointer', position: 'relative' }}
-          >
-            <label style={{ cursor: 'pointer', userSelect: 'none' }}>{t('langLabel')}</label>
-            <span style={{ fontWeight: 500 }}>{lang.toUpperCase()}</span>
-            
-            {isOpen && (
-              <div style={{
-                position: 'absolute',
-                top: '100%',
-                right: 0,
-                marginTop: '8px',
-                background: 'rgba(11,15,20,0.95)',
-                backdropFilter: 'blur(10px)',
-                border: '1px solid var(--border)',
-                borderRadius: '12px',
-                padding: '8px',
-                minWidth: '80px',
-                boxShadow: 'var(--shadow)',
-                zIndex: 100
-              }}>
-                {languages.map((l) => (
-                  <div
-                    key={l.code}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleLanguageSelect(l.code);
-                    }}
-                    style={{
-                      padding: '8px 12px',
-                      cursor: 'pointer',
-                      borderRadius: '8px',
-                      background: lang === l.code ? 'rgba(255,255,255,0.1)' : 'transparent',
-                      color: lang === l.code ? 'var(--text)' : 'var(--muted)',
-                      transition: 'all 0.2s ease'
-                    }}
-                    onMouseEnter={(e) => {
-                      if (lang !== l.code) {
-                        e.target.style.background = 'rgba(255,255,255,0.05)';
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (lang !== l.code) {
-                        e.target.style.background = 'transparent';
-                      }
-                    }}
-                  >
-                    {l.label}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <LanguageMenu />
         </nav>
       </div>
     </div>

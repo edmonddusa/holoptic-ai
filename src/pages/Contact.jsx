@@ -27,43 +27,63 @@ export default function Contact() {
   };
 
   return (
-    <main className="container">
-      <section className="section" id="top">
-        <h1 className="headline" style={{ fontSize: '44px' }}>{t('contactTitle')}</h1>
-        <p className="section-lead">{t('contactLead')}</p>
+    <main>
+      <header className="page-hero" id="top">
+        <div className="hero-lines" aria-hidden="true" />
+        <div className="container">
+          <p className="eyebrow rise">
+            <span className="eyebrow-line" />
+            Holoptic Private AI
+          </p>
+          <h1 className="rise rise-2">{t('contactTitle')}</h1>
+          <p className="lead rise rise-3">{t('contactLead')}</p>
+        </div>
+      </header>
 
-        <div className="card">
-          <form id="leadForm" action="https://formspree.io/f/maqdeebp" method="POST" onSubmit={handleSubmit}>
-            <input type="hidden" name="source" value="ai.holoptic.org" />
-            <div>
-              <input name="name" required placeholder={t('formName')} />
-            </div>
-            <div>
-              <input name="company" placeholder={t('formCompany')} />
-            </div>
-            <div>
-              <input name="email" type="email" required placeholder={t('formEmail')} />
-            </div>
-            <div>
-              <input name="phone" placeholder={t('formPhone')} />
-            </div>
-            <div className="full">
-              <textarea name="message" placeholder={t('formMsg')}></textarea>
-            </div>
-            <div className="full form-actions">
-              <button className="btn primary" type="submit">{t('formSend')}</button>
-              <p style={{ margin: 0, fontSize: '14px', color: 'var(--muted)' }}>
-                {t('formEmailDirect')} <a href="mailto:eddie@holoptic.org" style={{ color: 'var(--text)', textDecoration: 'underline' }}>eddie@holoptic.org</a>
-              </p>
-            </div>
-          </form>
+      <section className="section section-light">
+        <div className="container">
+          <div className="contact-panel">
+            <form
+              id="leadForm"
+              className="contact-form"
+              action="https://formspree.io/f/maqdeebp"
+              method="POST"
+              onSubmit={handleSubmit}
+            >
+              <input type="hidden" name="source" value="ai.holoptic.org" />
+              <input name="name" required placeholder={t('formName')} aria-label={t('formName')} />
+              <input name="company" placeholder={t('formCompany')} aria-label={t('formCompany')} />
+              <input
+                name="email"
+                type="email"
+                required
+                placeholder={t('formEmail')}
+                aria-label={t('formEmail')}
+              />
+              <input name="phone" placeholder={t('formPhone')} aria-label={t('formPhone')} />
+              <textarea
+                className="full"
+                name="message"
+                placeholder={t('formMsg')}
+                aria-label={t('formMsg')}
+              />
+              <div className="full form-actions">
+                <button className="button button-gold" type="submit">
+                  {t('formSend')} <span aria-hidden="true">→</span>
+                </button>
+                <p>
+                  {t('formEmailDirect')} <a href="mailto:eddie@holoptic.org">eddie@holoptic.org</a>
+                </p>
+              </div>
+            </form>
 
-          {submitted && (
-            <div className="card" style={{ marginTop: '12px' }}>
-              <h4>{t('formThanksTitle')}</h4>
-              <p>{t('formThanksBody')}</p>
-            </div>
-          )}
+            {submitted && (
+              <div className="form-done" role="status">
+                <h3>{t('formThanksTitle')}</h3>
+                <p>{t('formThanksBody')}</p>
+              </div>
+            )}
+          </div>
         </div>
       </section>
     </main>
