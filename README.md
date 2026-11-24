@@ -1,1 +1,157 @@
-# holoptic
+# ai.holoptic.org
+
+The **Holoptic Private AI** website, live at <https://ai.holoptic.org>. It presents a local, offline AI system: a plug-and-play hardware package that runs open models inside the customer's own network.
+
+The site is a single-page React app built with Vite, served as static files from GitHub Pages. The main company site, <https://holoptic.org>, lives in a separate repository.
+
+## Tech stack
+
+| Area      | Tool                                                 |
+| --------- | ---------------------------------------------------- |
+| UI        | React 18                                             |
+| Routing   | React Router 6 (`BrowserRouter`)                     |
+| Build     | Vite 5 with `@vitejs/plugin-react`                   |
+| Styling   | Plain CSS (`src/styles.css`) plus some inline styles |
+| Text      | Own translation dictionary, 7 languages              |
+| Forms     | Formspree                                            |
+| Analytics | Umami Cloud                                          |
+| Hosting   | GitHub Pages, deployed by GitHub Actions             |
+
+## Requirements
+
+- Node.js 22 or newer (CI uses 22)
+- npm (comes with Node)
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+The dev server runs at <http://localhost:5173> (or the next free port) and reloads as you edit.
+
+## Scripts
+
+| Command           | What it does                                                                   |
+| ----------------- | ------------------------------------------------------------------------------ |
+| `npm run dev`     | Starts the Vite dev server.                                                    |
+| `npm run build`   | Builds the production site into `dist/`.                                       |
+| `npm run preview` | Serves the built `dist/` folder locally, so you can check it before deploying. |
+
+## Project structure
+
+```
+.
+├── index.html                 # HTML shell: title, description, favicon, Umami
+├── vite.config.js             # Vite config (base "/", output in dist/)
+├── public/                    # Copied unchanged to the root of dist/
+│   ├── CNAME                  # Custom domain for GitHub Pages
+│   ├── 404.html               # Sends deep links back into the app (see Routing)
+│   └── assets/
+│       ├── holoptic-algiz.svg # Favicon
+│       └── hardware.webp      # Hardware photo on the Home page
+├── src/
+│   ├── main.jsx               # Entry point: mounts <App/> and imports index.css
+│   ├── App.jsx                # Route table and the 404 redirect handler
+│   ├── index.css              # Imports styles.css, plus a few extras
+│   ├── styles.css             # Theme variables and nearly all styles
+│   ├── context/
+│   │   └── I18nContext.jsx    # Current language, detection, t() lookup
+│   ├── i18n/
+│   │   └── translations.js    # All text, one flat dictionary per language
+│   ├── components/
+│   │   ├── Layout.jsx         # Header, scrolling content area, Footer
+│   │   ├── Header.jsx         # Logo, navigation, language menu
+│   │   ├── Emblem.jsx         # Animated inline Holoptic logo
+│   │   └── Footer.jsx         # Copyright and "back to top"
+│   └── pages/
+│       ├── Home.jsx           # Hero, hardware package, why / setup / models
+│       ├── Pricing.jsx
+│       └── Contact.jsx        # Enquiry form
+└── .github/workflows/deploy.yml  # Builds and deploys on every push to main
+```
+
+## Pages and routing
+
+Routes are defined in `src/App.jsx`:
+
+| Path       | Component |
+| ---------- | --------- |
+| `/`        | `Home`    |
+| `/pricing` | `Pricing` |
+| `/contact` | `Contact` |
+
+The Home page has anchor sections (`#why`, `#setup`, `#models`) that other pages link to, for example `/#models` from Pricing.
+
+To add a page:
+
+1. Create the component in `src/pages/`.
+2. Add a `<Route>` for it in `src/App.jsx`.
+3. Add its text keys to `src/i18n/translations.js` (at least under `en`).
+4. Add a `<Link>` to it in `src/components/Header.jsx`.
+
+### Scrolling
+
+The window itself doesn't scroll. `Layout.jsx` keeps the header and footer in place and scrolls only the content area between them, which is marked with `data-scroll-container`. Code that needs the scroll position, such as the header's scroll effect or the footer's "back to top", must use that element, not `window`.
+
+### Routing on GitHub Pages
+
+GitHub Pages only serves real files, so opening or reloading `/pricing` directly would hit a 404. `public/404.html` handles this: it saves the requested URL in `sessionStorage.redirect` and sends the browser to `/`. When the app starts, `RedirectHandler` in `App.jsx` reads that value and navigates to the original page.
+
+## Languages
+
+The site is available in English, Hungarian, Swedish, German, French, Italian and Spanish. The language is not part of the URL: every page has one address and redraws in place when the language changes.
+
+- **Detection:** on the first visit, the language comes from the saved choice (`localStorage` key `lang`), then the browser language (`navigator.language`), then English.
+- **Switching:** the language menu in the header calls `setLang()`, which saves the choice and re-renders the whole site in the new language. `<html lang>` is updated to match.
+- **Text:** all text is in `src/i18n/translations.js`, one flat object per language (`navHome`, `heroPill1`, `pricingTitle`, …). Components read it with `const { t } = useI18n()` and `t('key')`. A key missing from a language falls back to English, and a key missing everywhere shows as the key name itself, which makes gaps easy to spot.
+
+To add a language, add its code to `SUPPORTED` in `src/context/I18nContext.jsx`, add it to the `languages` list in `Header.jsx`, and add its dictionary to `translations.js`.
+
+Search engines and link previews only see the English text in `index.html`, because the language is chosen in the browser.
+
+## Contact form
+
+The Contact page posts to [Formspree](https://formspree.io/) (form `maqdeebp`, the same form holoptic.org uses) with `fetch`, so the visitor stays on the page and sees a thank-you message. Submissions arrive by email. Holoptic.org's form adds `source=holoptic.org` to its enquiries; this form sends no `source` field, so an enquiry without one came from this site.
+
+## Styling
+
+Nearly all styles are in `src/styles.css`; `src/index.css` imports it and adds a few extras. Some layout and color details are inline `style` props in the components.
+
+The dark theme is set with CSS custom properties on `:root`:
+
+| Variable   | Value                    | Used for                |
+| ---------- | ------------------------ | ----------------------- |
+| `--bg`     | `#0b0f14`                | Page background         |
+| `--text`   | `#e6edf3`                | Main text               |
+| `--muted`  | `#a8b3c2`                | Secondary text          |
+| `--panel`  | `rgba(255,255,255,0.04)` | Card surfaces           |
+| `--border` | `rgba(255,255,255,0.10)` | Card and header borders |
+| `--radius` | `18px`                   | Card corners            |
+| `--max`    | `1120px`                 | Maximum content width   |
+
+## Logo
+
+The header logo is `src/components/Emblem.jsx`, an inline SVG of the Holoptic Algiz emblem with CSS animation. It draws itself in once per browser session, and its dial turns as the content area scrolls.
+
+`Emblem.jsx` is a copy of the same file in the holoptic.org repository. The two copies are kept separate on purpose, so when you change the logo, make the same change in both repositories. The emblem's CSS is in `styles.css`, adapted to this site's `.topbar` header.
+
+## Analytics
+
+`index.html` loads the Umami Cloud script (`cloud.umami.is`), with the website ID in `data-website-id`.
+
+## Deployment
+
+Every push to `main` deploys automatically through `.github/workflows/deploy.yml`. The workflow runs `npm ci` and `npm run build` on Node 22, uploads `dist/` and publishes it with `actions/deploy-pages`.
+
+Merging or pushing to `main` puts changes live, so run `npm run build && npm run preview` first.
+
+Repository settings this relies on:
+
+- **Settings → Pages → Source** must be set to **GitHub Actions**.
+- The custom domain comes from `public/CNAME` (`ai.holoptic.org`). DNS for the subdomain must point to GitHub Pages.
+
+## Related sites
+
+- <https://holoptic.org>: the Holoptic company site, which links here from its header, footer, Home and Contact pages.
