@@ -49,12 +49,28 @@ a { color: inherit; }
   gap: 16px;
 }
 
-.brand { display: flex; align-items: center; gap: 12px; min-width: unset; }
+/* Algiz emblem and wordmark, matching holoptic.org */
+.brand { display: flex; align-items: center; gap: 13px; min-width: unset; text-decoration: none; }
 .brand img {
-  height: 64px;
-  width: auto;
-  border-radius: 12px;
-  box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+  display: block;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+.brand-name {
+  color: #f8f4ec;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1;
+}
+.brand-name small {
+  display: block;
+  margin-top: 6px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: #c9a46c;
 }
 .brand .name { display: none; }
 
@@ -66,7 +82,8 @@ a { color: inherit; }
   .grid-2 { grid-template-columns: 1fr; }
   form { grid-template-columns: 1fr; }
   .brand { min-width: unset; }
-  .brand img { height: 48px; }
+  .brand img { width: 44px; height: 44px; }
+  .brand-name { font-size: 17px; }
 }
 
 nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
@@ -212,4 +229,9 @@ footer {
   .grid-2 { grid-template-columns: 1fr; }
   form { grid-template-columns: 1fr; }
   .brand { min-width: unset; }
+}
+/* Phones: logo on its own row, navigation in a row underneath. */
+@media (max-width: 600px) {
+  .topbar-inner { flex-wrap: wrap; row-gap: 10px; padding: 12px 18px; }
+  .topbar-inner nav { width: 100%; justify-content: space-between; row-gap: 10px; }
 }

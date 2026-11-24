@@ -39,9 +39,13 @@ export default function Header() {
   return (
     <div className="topbar" style={{ position: 'sticky', top: 0, zIndex: 50, backdropFilter: 'blur(10px)', background: 'rgba(11,15,20,0.65)' }}>
       <div className="topbar-inner">
-        <div className="brand">
-          <img src="/assets/logo.png" alt="Holoptic logo" />
-        </div>
+        <Link to="/" className="brand" aria-label="Holoptic Private AI home">
+          <img src="/assets/holoptic-algiz.svg" alt="" aria-hidden="true" />
+          <span className="brand-name">
+            HOLOPTIC
+            <small>PRIVATE AI</small>
+          </span>
+        </Link>
 
         <nav>
           <Link to="/" className={isActive('/') ? 'active' : ''}>
