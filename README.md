@@ -113,7 +113,7 @@ Search engines and link previews only see the English text in `index.html`, beca
 
 ## Contact form
 
-The Contact page posts to [Formspree](https://formspree.io/) (form `maqdeebp`, the same form holoptic.org uses) with `fetch`, so the visitor stays on the page and sees a thank-you message. Submissions arrive by email. Holoptic.org's form adds `source=holoptic.org` to its enquiries; this form sends no `source` field, so an enquiry without one came from this site.
+The Contact page posts to [Formspree](https://formspree.io/) (form `maqdeebp`, the same form holoptic.org uses) with `fetch`, so the visitor stays on the page and sees a thank-you message. Submissions arrive by email. Each enquiry includes a hidden `source=ai.holoptic.org` field; holoptic.org's form sends `source=holoptic.org`, so you can tell which site an enquiry came from.
 
 ## Styling
 

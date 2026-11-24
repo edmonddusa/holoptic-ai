@@ -34,6 +34,7 @@ export default function Contact() {
 
         <div className="card">
           <form id="leadForm" action="https://formspree.io/f/maqdeebp" method="POST" onSubmit={handleSubmit}>
+            <input type="hidden" name="source" value="ai.holoptic.org" />
             <div>
               <input name="name" required placeholder={t('formName')} />
             </div>
