@@ -105,6 +105,8 @@ GitHub Pages only serves real files, so after the Vite build `npm run build` ren
 
 In the browser, React then renders the app over the pre-rendered markup and takes over as a normal single-page app. Code that runs while rendering (not in effects) must not touch `window`, `document` or storage without checking `typeof window !== "undefined"` first, or the build fails.
 
+The same script writes `dist/sitemap.xml` (every page with its `hreflang` alternates, from the same data as the pages' own tags) and `dist/robots.txt`, which points crawlers to the sitemap. Both are regenerated on every build, so a new page or language appears in them automatically.
+
 `dist/404.html` is the plain app shell, so a URL that really doesn't exist still loads the site, with a 404 status.
 
 ## Languages
