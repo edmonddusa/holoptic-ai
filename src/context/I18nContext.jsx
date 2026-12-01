@@ -23,7 +23,7 @@ export function useI18n() {
 
 // t('key') for one language: missing keys fall back to English, and a key
 // missing everywhere shows as its name, which makes gaps easy to spot.
-function translator(lang) {
+export function translator(lang) {
   const dict = translations[lang] || translations.en;
   return (key) => dict[key] ?? translations.en[key] ?? key;
 }

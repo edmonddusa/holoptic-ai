@@ -4,8 +4,9 @@ import { StaticRouter } from 'react-router-dom/server';
 import { AppRoutes, PAGES } from './App';
 import { LANGUAGES, localize } from './i18n/languages';
 import { pageHead, SITE } from './context/I18nContext';
+import { structuredData } from './i18n/structuredData';
 
-export { PAGES, LANGUAGES, localize, pageHead, SITE };
+export { PAGES, LANGUAGES, localize, pageHead, SITE, structuredData };
 
 export function render(url) {
   return renderToString(
