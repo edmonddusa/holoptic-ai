@@ -170,6 +170,10 @@ magick -size 1200x630 xc:'#071A2B' /tmp/logo.png -gravity center -composite \
 
 Link previews are cached by the platforms that show them. After deploying a new image, refresh the cache with the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) or a similar tool.
 
+## SEO
+
+Everything about search engines and link previews is documented in [docs/SEO.md](docs/SEO.md): what was done, how it works, the Google and Bing accounts, what to do when you change the site, and a maintenance schedule.
+
 ## Analytics
 
 `index.html` loads the Umami Cloud script (`cloud.umami.is`), with the website ID in `data-website-id`.
