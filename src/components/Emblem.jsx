@@ -55,7 +55,12 @@ export default function Emblem({ className = "", intro = false }) {
   const runeMetal = `em-rune-${id}`;
   const shineMask = `em-shine-mask-${id}`;
   const shineBand = `em-shine-band-${id}`;
-  const [drawing] = useState(() => intro && shouldDraw());
+  // Decided after the first render, so it matches the pre-rendered HTML
+  // (always the finished emblem) when the page is hydrated.
+  const [drawing, setDrawing] = useState(false);
+  useEffect(() => {
+    if (intro && shouldDraw()) setDrawing(true);
+  }, [intro]);
   useEffect(() => {
     if (!drawing) return;
     try {

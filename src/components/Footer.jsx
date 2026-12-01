@@ -11,7 +11,9 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
-        <div>
+        {/* The year is baked in at build time; after New Year it may differ
+            from the visitor's until the next deploy, which is fine. */}
+        <div suppressHydrationWarning>
           © {year} {t('footerLeft')}
         </div>
         <button type="button" className="footer-top" onClick={scrollToTop}>

@@ -105,7 +105,12 @@ Because the browser's own jump to `#anchors` doesn't reach that area, `Layout.js
 
 GitHub Pages only serves real files, so after the Vite build `npm run build` renders every route in every language to its own HTML file (`scripts/prerender.mjs`, using `src/entry-server.jsx`), the same way as holoptic.org. `/pricing` becomes `dist/pricing.html` and `/hu/pricing` becomes `dist/hu/pricing.html`. Pages serves those at the extensionless URLs with a 200 status, and crawlers get the full page text and that page's own `<head>`. Files are named `pricing.html` rather than `pricing/index.html` because Pages answers a folder with a redirect to `/pricing/`, which would not match the canonical URLs.
 
-In the browser, React then renders the app over the pre-rendered markup and takes over as a normal single-page app. Code that runs while rendering (not in effects) must not touch `window`, `document` or storage without checking `typeof window !== "undefined"` first, or the build fails.
+In the browser, `src/main.jsx` **hydrates** the pre-rendered page: React takes over the HTML already on screen instead of drawing it again, so nothing flashes and the entrance animations don't restart. (Drawing it again showed every page's animation twice.) The page is drawn fresh only when there is nothing to keep (the dev server, the 404 shell) or when the visitor is about to be redirected to their language.
+
+Hydration needs the first render in the browser to match the pre-rendered HTML exactly, so:
+
+- Code that runs while rendering (not in effects) must not touch `window`, `document` or storage without checking `typeof window !== "undefined"` first, or the build fails.
+- Anything that depends on the visitor (saved settings, screen size, the current time) must be decided in an effect after the first render, as `Emblem.jsx` does for its intro. Otherwise the browser console shows a hydration error and React redraws the page anyway.
 
 Each page also gets schema.org structured data (JSON-LD) from `src/i18n/structuredData.js`: the company and founder (the same `@id`s as on holoptic.org, so search engines treat both sites as one company; keep the details in step with that repo), the WebSite, the page itself in its language, a Home › Page breadcrumb, and on Pricing the €600 setup service with its price. After a deploy, check a page with Google's [Rich Results Test](https://search.google.com/test/rich-results).
 

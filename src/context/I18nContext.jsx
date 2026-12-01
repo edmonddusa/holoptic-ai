@@ -100,6 +100,16 @@ const isCrawler = () => CRAWLER.test(navigator.userAgent || '');
 // Detection runs once per page load, on the first English URL a visitor opens.
 let detectionDone = false;
 
+// The language a first visit to this English (unprefixed) URL should switch
+// to, or null. Never during the build-time pre-render, which has no visitor,
+// and never for crawlers: they must get the page at the URL they asked for.
+// main.jsx asks too, to know whether the pre-rendered page can be kept.
+export function detectedLanguage(prefix) {
+  if (detectionDone || prefix !== undefined || typeof window === 'undefined' || isCrawler()) return null;
+  const preferred = preferredLanguage();
+  return preferred !== DEFAULT_LANG ? preferred : null;
+}
+
 // The element for every route: works out the language from the URL prefix,
 // redirects where needed, and provides t() to the page.
 export function LangLayout() {
@@ -112,13 +122,7 @@ export function LangLayout() {
   // A visitor arriving on an English URL with a different saved or browser
   // language is sent to that language before anything renders. Only the very
   // first render of the page load checks, so choosing English later sticks.
-  // Never during the build-time pre-render, which has no visitor, and never
-  // for crawlers: they must get the page at the URL they asked for.
-  let detected = null;
-  if (!detectionDone && prefix === undefined && typeof window !== 'undefined' && !isCrawler()) {
-    const preferred = preferredLanguage();
-    if (preferred !== DEFAULT_LANG) detected = preferred;
-  }
+  const detected = detectedLanguage(prefix);
   useEffect(() => {
     detectionDone = true;
   }, []);
