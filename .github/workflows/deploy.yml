@@ -21,6 +21,8 @@ jobs:
   # occasional "No artifacts named github-pages" error.
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.body }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,6 +38,12 @@ jobs:
 
       - name: Build website
         run: npm run build
+
+      # Compares the new pages with the live site; never blocks a deploy.
+      - name: Find pages changed since the last deploy
+        id: indexnow
+        continue-on-error: true
+        run: echo "body=$(node scripts/indexnow.mjs)" >> "$GITHUB_OUTPUT"
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -55,3 +63,18 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Tells Bing, Yandex and the other IndexNow engines which pages changed
+      # (scripts/indexnow.mjs). 200 and 202 both mean accepted.
+      - name: Notify search engines (IndexNow)
+        if: needs.build.outputs.indexnow != ''
+        continue-on-error: true
+        env:
+          BODY: ${{ needs.build.outputs.indexnow }}
+        run: |
+          code=$(curl -s -o response.txt -w '%{http_code}' -X POST \
+            https://api.indexnow.org/indexnow \
+            -H 'content-type: application/json; charset=utf-8' \
+            --data "$BODY")
+          echo "IndexNow: HTTP $code"; cat response.txt
+          [ "$code" = 200 ] || [ "$code" = 202 ]

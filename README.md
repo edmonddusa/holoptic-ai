@@ -116,6 +116,8 @@ Each page also gets schema.org structured data (JSON-LD) from `src/i18n/structur
 
 The same script writes `dist/sitemap.xml` (every page with its `hreflang` alternates, from the same data as the pages' own tags) and `dist/robots.txt`, which points crawlers to the sitemap. Both are regenerated on every build, so a new page or language appears in them automatically.
 
+On every deploy, the workflow also notifies [IndexNow](https://www.indexnow.org/) (Bing, Yandex, Seznam, Naver and others) about the pages whose content changed. `scripts/indexnow.mjs` compares each new page with the live one before deploying (ignoring asset file hashes), and the deploy job sends that list once the new site is live. The key is public by design and lives in `public/57dc38739f644d40f5c392651b6fa0f2.txt`; if you ever change it, rename that file and update `KEY` in the script. A failed notification never blocks a deploy.
+
 `dist/404.html` is the plain app shell, so a URL that really doesn't exist still loads the site, with a 404 status.
 
 ## Languages
