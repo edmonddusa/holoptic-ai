@@ -57,8 +57,10 @@ export const translations = {
     modelsC1Body: "Great for code review, refactoring, and internal tooling.",
     modelsC2Title: "General assistants",
     modelsC2Body: "Good for internal knowledge bases, summarization, and writing.",
-    modelsC3Title: "Private RAG",
-    modelsC3Body: "Chat with your own documents while keeping everything on prem.",
+    modelsC3Title: "Private RAG & integrations",
+    modelsC3Body: "Chat with your own documents and connect the AI to your internal tools and data, with everything kept on prem.",
+    modelsC4Title: "Image generation",
+    modelsC4Body: "Create and edit images locally, with no prompts or assets leaving your network.",
     modelsNote:
       "Exact fit depends on quantization level, context size, and workload. I recommend a stable configuration for your use case.",
 
@@ -169,8 +171,10 @@ export const translations = {
     modelsC1Body: "Kód review, refaktorálás, belső eszközök.",
     modelsC2Title: "Általános asszisztensek",
     modelsC2Body: "Belső tudásbázis, összefoglalás, szövegírás.",
-    modelsC3Title: "Privát RAG",
-    modelsC3Body: "Csevegés a saját dokumentumaiddal, helyben.",
+    modelsC3Title: "Privát RAG és integrációk",
+    modelsC3Body: "Csevegés a saját dokumentumaiddal, és az AI összekötése a belső eszközeiddel és adataiddal, minden helyben marad.",
+    modelsC4Title: "Képgenerálás",
+    modelsC4Body: "Képek készítése és szerkesztése helyben, a promptok és anyagok nem hagyják el a hálózatot.",
     modelsNote:
       "A pontos kapacitás a kvantálástól, kontextusmérettől és terheléstől függ. Stabil, bevált konfigurációt javaslok.",
 
@@ -281,8 +285,10 @@ export const translations = {
     modelsC1Body: "Kodgranskning, refaktorering och interna verktyg.",
     modelsC2Title: "Allmänna assistenter",
     modelsC2Body: "Intern kunskapsbas, sammanfattning och skrivhjälp.",
-    modelsC3Title: "Privat RAG",
-    modelsC3Body: "Chatta med dina egna dokument, lokalt.",
+    modelsC3Title: "Privat RAG och integrationer",
+    modelsC3Body: "Chatta med dina egna dokument och koppla AI:n till dina interna verktyg och data, allt lokalt.",
+    modelsC4Title: "Bildgenerering",
+    modelsC4Body: "Skapa och redigera bilder lokalt, utan att prompter eller material lämnar ditt nätverk.",
     modelsNote:
       "Exakt kapacitet beror på kvantisering, kontextstorlek och arbetslast. Jag rekommenderar en stabil konfiguration.",
 
@@ -392,8 +398,10 @@ export const translations = {
     modelsC1Body: "Ideal für Code-Review, Refactoring und interne Tools.",
     modelsC2Title: "Allgemeine Assistenten",
     modelsC2Body: "Gut für interne Wissensdatenbanken, Zusammenfassungen und Schreiben.",
-    modelsC3Title: "Private RAG",
-    modelsC3Body: "Chatten Sie mit Ihren eigenen Dokumenten, während alles vor Ort bleibt.",
+    modelsC3Title: "Private RAG & Integrationen",
+    modelsC3Body: "Chatten Sie mit Ihren eigenen Dokumenten und verbinden Sie die KI mit Ihren internen Tools und Daten, während alles vor Ort bleibt.",
+    modelsC4Title: "Bildgenerierung",
+    modelsC4Body: "Bilder lokal erstellen und bearbeiten, ohne dass Prompts oder Materialien Ihr Netzwerk verlassen.",
     modelsNote:
       "Die genaue Eignung hängt von Quantisierungsstufe, Kontextgröße und Arbeitslast ab. Ich empfehle eine stabile Konfiguration für Ihren Anwendungsfall.",
 
@@ -503,8 +511,10 @@ export const translations = {
     modelsC1Body: "Idéal pour la revue de code, le refactoring et les outils internes.",
     modelsC2Title: "Assistants généraux",
     modelsC2Body: "Bon pour les bases de connaissances internes, la synthèse et l'écriture.",
-    modelsC3Title: "RAG privé",
-    modelsC3Body: "Discutez avec vos propres documents tout en gardant tout sur site.",
+    modelsC3Title: "RAG privé et intégrations",
+    modelsC3Body: "Discutez avec vos propres documents et connectez l'IA à vos outils et données internes, tout en gardant tout sur site.",
+    modelsC4Title: "Génération d'images",
+    modelsC4Body: "Créez et retouchez des images en local, sans que vos prompts ni vos fichiers ne quittent votre réseau.",
     modelsNote:
       "L'adéquation exacte dépend du niveau de quantification, de la taille du contexte et de la charge de travail. Je recommande une configuration stable pour votre cas d'usage.",
 
@@ -614,8 +624,10 @@ export const translations = {
     modelsC1Body: "Ottimo per revisione del codice, refactoring e strumenti interni.",
     modelsC2Title: "Assistenti generali",
     modelsC2Body: "Buono per basi di conoscenza interne, sintesi e scrittura.",
-    modelsC3Title: "RAG privato",
-    modelsC3Body: "Chatta con i tuoi documenti mantenendo tutto on-premise.",
+    modelsC3Title: "RAG privato e integrazioni",
+    modelsC3Body: "Chatta con i tuoi documenti e collega l'IA ai tuoi strumenti e dati interni, mantenendo tutto on-premise.",
+    modelsC4Title: "Generazione di immagini",
+    modelsC4Body: "Crea e modifica immagini in locale, senza che prompt o materiali escano dalla tua rete.",
     modelsNote:
       "L'idoneità esatta dipende dal livello di quantizzazione, dimensione del contesto e carico di lavoro. Raccomando una configurazione stabile per il tuo caso d'uso.",
 
@@ -735,8 +747,10 @@ export const translations = {
     modelsC1Body: "Ideal para revisión de código, refactorización y herramientas internas.",
     modelsC2Title: "Asistentes generales",
     modelsC2Body: "Bueno para bases de conocimiento internas, resúmenes y escritura.",
-    modelsC3Title: "RAG privado",
-    modelsC3Body: "Chatea con tus propios documentos manteniendo todo en las instalaciones.",
+    modelsC3Title: "RAG privado e integraciones",
+    modelsC3Body: "Chatea con tus propios documentos y conecta la IA a tus herramientas y datos internos, manteniendo todo en las instalaciones.",
+    modelsC4Title: "Generación de imágenes",
+    modelsC4Body: "Crea y edita imágenes en local, sin que tus prompts ni tus archivos salgan de tu red.",
     modelsNote:
       "La idoneidad exacta depende del nivel de cuantización, tamaño del contexto y carga de trabajo. Recomiendo una configuración estable para tu caso de uso.",
 
