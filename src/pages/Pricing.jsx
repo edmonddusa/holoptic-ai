@@ -46,9 +46,9 @@ export default function Pricing() {
               <li>{t('pricingP2L3')}</li>
               <li>{t('pricingP2L4')}</li>
             </ul>
-            <a className="button button-line" href={`${lp('/')}#models`}>
+            <Link className="button button-line" to={`${lp('/')}#models`}>
               {t('modelsTitle')}
-            </a>
+            </Link>
           </article>
         </div>
       </section>

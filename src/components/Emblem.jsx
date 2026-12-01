@@ -38,6 +38,8 @@ const INTRO_KEY = "holoptic-emblem-drawn";
 
 // Draw the emblem on the first page of a visit only.
 function shouldDraw() {
+  // Never in the build-time pre-render, which has no browser.
+  if (typeof window === "undefined") return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     return false;
   try {

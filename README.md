@@ -36,7 +36,7 @@ The dev server runs at <http://localhost:5173> (or the next free port) and reloa
 | Command           | What it does                                                                   |
 | ----------------- | ------------------------------------------------------------------------------ |
 | `npm run dev`     | Starts the Vite dev server.                                                    |
-| `npm run build`   | Builds the production site into `dist/`.                                       |
+| `npm run build`   | Builds the production site into `dist/`, then pre-renders every page in every language to static HTML (see [Routing](#routing-on-github-pages)). |
 | `npm run preview` | Serves the built `dist/` folder locally, so you can check it before deploying. |
 
 ## Project structure
@@ -47,13 +47,13 @@ The dev server runs at <http://localhost:5173> (or the next free port) and reloa
 ├── vite.config.js             # Vite config (base "/", output in dist/)
 ├── public/                    # Copied unchanged to the root of dist/
 │   ├── CNAME                  # Custom domain for GitHub Pages
-│   ├── 404.html               # Sends deep links back into the app (see Routing)
 │   └── assets/
 │       ├── holoptic-algiz.svg # Favicon
 │       └── hardware.webp      # Hardware photo on the Home page
 ├── src/
 │   ├── main.jsx               # Entry point: mounts <App/> and imports index.css
-│   ├── App.jsx                # Route table and the 404 redirect handler
+│   ├── App.jsx                # Route table (one tree, optional language prefix) and PAGES list
+│   ├── entry-server.jsx       # Build-time entry that renders one URL to HTML
 │   ├── index.css              # Imports styles.css, plus a few extras
 │   ├── styles.css             # Theme variables and nearly all styles
 │   ├── context/
@@ -70,7 +70,8 @@ The dev server runs at <http://localhost:5173> (or the next free port) and reloa
 │       ├── Home.jsx           # Hero, hardware package, why / setup / models
 │       ├── Pricing.jsx
 │       └── Contact.jsx        # Enquiry form
-└── .github/workflows/deploy.yml  # Builds and deploys on every push to main
+├── scripts/prerender.mjs      # Writes each page × language as static HTML after the build
+└── .github/workflows/deploy.yml  # Builds and deploys on every push to main (separate build and deploy jobs)
 ```
 
 ## Pages and routing
@@ -96,9 +97,15 @@ To add a page:
 
 The window itself doesn't scroll. `Layout.jsx` keeps the header and footer in place and scrolls only the content area between them, which is marked with `data-scroll-container`. Code that needs the scroll position, such as the header's scroll effect or the footer's "back to top", must use that element, not `window`.
 
+Because the browser's own jump to `#anchors` doesn't reach that area, `Layout.jsx` does it: a URL with a hash scrolls to that element, any other page change starts at the top, and switching language keeps the position.
+
 ### Routing on GitHub Pages
 
-GitHub Pages only serves real files, so opening or reloading `/pricing` directly would hit a 404. `public/404.html` handles this: it saves the requested URL in `sessionStorage.redirect` and sends the browser to `/`. When the app starts, `RedirectHandler` in `App.jsx` reads that value and navigates to the original page.
+GitHub Pages only serves real files, so after the Vite build `npm run build` renders every route in every language to its own HTML file (`scripts/prerender.mjs`, using `src/entry-server.jsx`), the same way as holoptic.org. `/pricing` becomes `dist/pricing.html` and `/hu/pricing` becomes `dist/hu/pricing.html`. Pages serves those at the extensionless URLs with a 200 status, and crawlers get the full page text and that page's own `<head>`. Files are named `pricing.html` rather than `pricing/index.html` because Pages answers a folder with a redirect to `/pricing/`, which would not match the canonical URLs.
+
+In the browser, React then renders the app over the pre-rendered markup and takes over as a normal single-page app. Code that runs while rendering (not in effects) must not touch `window`, `document` or storage without checking `typeof window !== "undefined"` first, or the build fails.
+
+`dist/404.html` is the plain app shell, so a URL that really doesn't exist still loads the site, with a 404 status.
 
 ## Languages
 
