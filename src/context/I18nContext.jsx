@@ -40,6 +40,8 @@ export function pageHead(lang, basePath) {
     lang,
     title: t(`meta${page}Title`),
     description: t(`meta${page}Desc`),
+    locale: LANGUAGES.find((l) => l.code === lang).locale,
+    otherLocales: LANGUAGES.filter((l) => l.code !== lang).map((l) => l.locale),
     canonical: SITE + localize(lang, basePath),
     alternates: [
       ...LANGUAGES.map((l) => [l.code, SITE + localize(l.code, basePath)]),
@@ -48,8 +50,8 @@ export function pageHead(lang, basePath) {
   };
 }
 
-function setMeta(name, content) {
-  document.querySelector(`meta[name="${name}"]`)?.setAttribute('content', content);
+function setMeta(name, content, attr = 'name') {
+  document.querySelector(`meta[${attr}="${name}"]`)?.setAttribute('content', content);
 }
 
 function setLink(rel, href) {
@@ -71,6 +73,12 @@ function useDocumentLanguage(lang, basePath) {
     document.documentElement.lang = lang;
     document.title = head.title;
     setMeta('description', head.description);
+    setMeta('og:url', head.canonical, 'property');
+    setMeta('og:locale', head.locale, 'property');
+    setMeta('og:title', head.title, 'property');
+    setMeta('og:description', head.description, 'property');
+    setMeta('twitter:title', head.title);
+    setMeta('twitter:description', head.description);
     setLink('canonical', head.canonical);
     document.querySelectorAll('link[data-hreflang]').forEach((el) => el.remove());
     for (const [code, href] of head.alternates) {
@@ -83,6 +91,11 @@ function useDocumentLanguage(lang, basePath) {
     }
   }, [lang, basePath]);
 }
+
+// Search engine and link-preview bots, by user agent.
+const CRAWLER =
+  /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link preview|outbrain|pinterest|vkshare|w3c_validator|whatsapp|telegram|skype|lighthouse|headless/i;
+const isCrawler = () => CRAWLER.test(navigator.userAgent || '');
 
 // Detection runs once per page load, on the first English URL a visitor opens.
 let detectionDone = false;
@@ -99,8 +112,10 @@ export function LangLayout() {
   // A visitor arriving on an English URL with a different saved or browser
   // language is sent to that language before anything renders. Only the very
   // first render of the page load checks, so choosing English later sticks.
+  // Never during the build-time pre-render, which has no visitor, and never
+  // for crawlers: they must get the page at the URL they asked for.
   let detected = null;
-  if (!detectionDone && prefix === undefined && typeof window !== 'undefined') {
+  if (!detectionDone && prefix === undefined && typeof window !== 'undefined' && !isCrawler()) {
     const preferred = preferredLanguage();
     if (preferred !== DEFAULT_LANG) detected = preferred;
   }

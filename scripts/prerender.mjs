@@ -51,6 +51,26 @@ function page(url, head) {
     `<link rel="canonical" href="${head.canonical}" />`,
     'canonical link',
   );
+  // Link previews (LinkedIn, Slack, WhatsApp…) read these and run no JS.
+  for (const [attr, name, value] of [
+    ['property', 'og:url', head.canonical],
+    ['property', 'og:locale', head.locale],
+    ['property', 'og:title', head.title],
+    ['property', 'og:description', head.description],
+    ['name', 'twitter:title', head.title],
+    ['name', 'twitter:description', head.description],
+  ]) {
+    html = replaceOnce(
+      html,
+      new RegExp(`<meta ${attr}="${name}" content="[^"]*"\\s*\\/?>`),
+      `<meta ${attr}="${name}" content="${escapeHtml(value)}" />`,
+      name,
+    );
+  }
+  const localeAlternates = head.otherLocales
+    .map((l) => `  <meta property="og:locale:alternate" content="${l}" />`)
+    .join('\n');
+  html = replaceOnce(html, /(<meta property="og:locale" content="[^"]*" \/>)/, `$1\n${localeAlternates}`, 'og:locale');
   // data-hreflang lets the browser replace these when the language changes.
   const alternates = head.alternates
     .map(([code, href]) => `  <link rel="alternate" hreflang="${code}" href="${href}" data-hreflang="" />`)

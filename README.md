@@ -49,6 +49,8 @@ The dev server runs at <http://localhost:5173> (or the next free port) and reloa
 │   ├── CNAME                  # Custom domain for GitHub Pages
 │   └── assets/
 │       ├── holoptic-algiz.svg # Favicon
+│       ├── holoptic-ai-social.png       # Link preview image (og:image), 1200×630
+│       ├── holoptic-ai-horizontal.svg   # Source of the preview image (not used by any page)
 │       └── hardware.webp      # Hardware photo on the Home page
 ├── src/
 │   ├── main.jsx               # Entry point: mounts <App/> and imports index.css
@@ -117,7 +119,7 @@ The site is available in English, Hungarian, Swedish, German, French, Italian an
 - **Detection:** on the first English URL of a visit, the visitor is sent to their saved choice (`localStorage` key `lang`) or, failing that, the first supported language in their browser settings. Prefixed URLs are never redirected.
 - **Switching:** each option in the header's language menu is a real link to the same page in that language, and choosing one saves it.
 - **Text:** all text is in `src/i18n/translations.js`, one flat object per language (`navHome`, `heroPill1`, `pricingTitle`, …). Components read it with `const { t } = useI18n()` and `t('key')`. A key missing from a language falls back to English, and a key missing everywhere shows as the key name itself, which makes gaps easy to spot.
-- **SEO:** `pageHead()` in `src/context/I18nContext.jsx` gives each page its `<html lang>`, title, description, canonical URL and `hreflang` alternates; the pre-render writes them into each page's HTML and `LangLayout` keeps them in step as visitors navigate. Titles and descriptions are the `metaHomeTitle` / `metaHomeDesc` (and `Pricing`, `Contact`) keys in `translations.js`. Keep titles near 60 characters and descriptions near 150, which is what search results show.
+- **SEO:** `pageHead()` in `src/context/I18nContext.jsx` gives each page its `<html lang>`, title, description, canonical URL and `hreflang` alternates; the pre-render writes them into each page's HTML and `LangLayout` keeps them in step as visitors navigate. Titles and descriptions are the `metaHomeTitle` / `metaHomeDesc` (and `Pricing`, `Contact`) keys in `translations.js`. Keep titles near 60 characters and descriptions near 150, which is what search results show. Link previews get the same title and description through the Open Graph and Twitter tags, plus `og:url` and `og:locale` (from `locale` in `LANGUAGES`) with the other languages as `og:locale:alternate`. Search engine and link-preview bots (matched by user agent) are never redirected by language.
 
 To add a language, add it to `LANGUAGES` in `src/i18n/languages.js` and add its dictionary to `translations.js`.
 
@@ -146,6 +148,18 @@ The dark theme is set with CSS custom properties on `:root`:
 The header logo is `src/components/Emblem.jsx`, an inline SVG of the Holoptic Algiz emblem with CSS animation. It draws itself in once per browser session, and its dial turns as the content area scrolls.
 
 `Emblem.jsx` is a copy of the same file in the holoptic.org repository. The two copies are kept separate on purpose, so when you change the logo, make the same change in both repositories. The emblem's CSS is in `styles.css`, adapted to this site's `.topbar` header.
+
+## Link preview image
+
+`public/assets/holoptic-ai-social.png` is the horizontal logo (holoptic.org's, with "PRIVATE AI" as the subtitle) centered on a 1200×630 navy canvas. To rebuild it after a logo change (requires `rsvg-convert` and ImageMagick, e.g. `brew install librsvg imagemagick`):
+
+```bash
+rsvg-convert -w 1020 public/assets/holoptic-ai-horizontal.svg -o /tmp/logo.png
+magick -size 1200x630 xc:'#071A2B' /tmp/logo.png -gravity center -composite \
+  -strip PNG24:public/assets/holoptic-ai-social.png
+```
+
+Link previews are cached by the platforms that show them. After deploying a new image, refresh the cache with the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) or a similar tool.
 
 ## Analytics
 
