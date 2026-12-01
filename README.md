@@ -57,8 +57,9 @@ The dev server runs at <http://localhost:5173> (or the next free port) and reloa
 │   ├── index.css              # Imports styles.css, plus a few extras
 │   ├── styles.css             # Theme variables and nearly all styles
 │   ├── context/
-│   │   └── I18nContext.jsx    # Current language, detection, t() lookup
+│   │   └── I18nContext.jsx    # LangLayout route element: language from the URL, detection, t(), SEO tags
 │   ├── i18n/
+│   │   ├── languages.js       # Supported languages and URL helpers (localize, stripLang)
 │   │   └── translations.js    # All text, one flat dictionary per language
 │   ├── components/
 │   │   ├── Layout.jsx         # Header, scrolling content area, Footer
@@ -74,7 +75,7 @@ The dev server runs at <http://localhost:5173> (or the next free port) and reloa
 
 ## Pages and routing
 
-Routes are defined in `src/App.jsx`:
+Routes are defined in `src/App.jsx`. Every path also exists with a language prefix (see [Languages](#languages)):
 
 | Path       | Component |
 | ---------- | --------- |
@@ -87,9 +88,9 @@ The Home page has anchor sections (`#why`, `#setup`, `#models`) that other pages
 To add a page:
 
 1. Create the component in `src/pages/`.
-2. Add a `<Route>` for it in `src/App.jsx`.
+2. Add a `<Route>` for it inside the `/:lang?` route in `src/App.jsx`.
 3. Add its text keys to `src/i18n/translations.js` (at least under `en`).
-4. Add a `<Link>` to it in `src/components/Header.jsx`.
+4. Add a `<Link to={lp('/path')}>` to it in `src/components/Header.jsx`. Always build internal links with `lp()` from `useI18n()` so they stay in the current language.
 
 ### Scrolling
 
@@ -101,15 +102,15 @@ GitHub Pages only serves real files, so opening or reloading `/pricing` directly
 
 ## Languages
 
-The site is available in English, Hungarian, Swedish, German, French, Italian and Spanish. The language is not part of the URL: every page has one address and redraws in place when the language changes.
+The site is available in English, Hungarian, Swedish, German, French, Italian and Spanish, with the same URL scheme as holoptic.org.
 
-- **Detection:** on the first visit, the language comes from the saved choice (`localStorage` key `lang`), then the browser language (`navigator.language`), then English.
-- **Switching:** the language menu in the header calls `setLang()`, which saves the choice and re-renders the whole site in the new language. `<html lang>` is updated to match.
+- **URLs:** English is at the root (`/pricing`); other languages use a prefix (`/hu/pricing`, `/de/pricing`, …). `/en/...` redirects to the unprefixed URL, and an unknown prefix goes to `/`.
+- **Detection:** on the first English URL of a visit, the visitor is sent to their saved choice (`localStorage` key `lang`) or, failing that, the first supported language in their browser settings. Prefixed URLs are never redirected.
+- **Switching:** each option in the header's language menu is a real link to the same page in that language, and choosing one saves it.
 - **Text:** all text is in `src/i18n/translations.js`, one flat object per language (`navHome`, `heroPill1`, `pricingTitle`, …). Components read it with `const { t } = useI18n()` and `t('key')`. A key missing from a language falls back to English, and a key missing everywhere shows as the key name itself, which makes gaps easy to spot.
+- **SEO:** `LangLayout` in `src/context/I18nContext.jsx` sets `<html lang>`, the canonical URL and `hreflang` alternates for every page.
 
-To add a language, add its code to `SUPPORTED` in `src/context/I18nContext.jsx`, add it to the `languages` list in `Header.jsx`, and add its dictionary to `translations.js`.
-
-Search engines and link previews only see the English text in `index.html`, because the language is chosen in the browser.
+To add a language, add it to `LANGUAGES` in `src/i18n/languages.js` and add its dictionary to `translations.js`.
 
 ## Contact form
 

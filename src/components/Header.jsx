@@ -2,14 +2,15 @@ import { Link, useLocation } from 'react-router-dom';
 import { useState, useRef, useEffect } from 'react';
 import { useI18n } from '../context/I18nContext';
 import { translations } from '../i18n/translations';
+import { LANGUAGES, localize, rememberLanguage, stripLang } from '../i18n/languages';
 import Emblem from './Emblem';
 
-const LANGUAGES = ['en', 'hu', 'sv', 'de', 'fr', 'it', 'es'];
-
-// Language menu, styled like the one on holoptic.org. The language is not in
-// the URL here: choosing one redraws the current page in place.
+// Language menu, styled like the one on holoptic.org. Each option is a real
+// link to the same page in that language, so search engines can follow it.
 function LanguageMenu() {
-  const { t, lang, setLang } = useI18n();
+  const { t, lang } = useI18n();
+  const { pathname, search, hash } = useLocation();
+  const page = stripLang(pathname);
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -52,20 +53,21 @@ function LanguageMenu() {
         </svg>
       </button>
       <ul id="lang-menu" className="lang-menu" aria-label={t('langLabel')}>
-        {LANGUAGES.map((code) => (
+        {LANGUAGES.map(({ code }) => (
           <li key={code}>
-            <button
-              type="button"
+            <Link
+              to={localize(code, page) + search + hash}
               lang={code}
+              hrefLang={code}
               aria-current={code === lang ? 'true' : undefined}
               onClick={() => {
-                setLang(code);
+                rememberLanguage(code);
                 setOpen(false);
               }}
             >
               <span className="lang-code">{code.toUpperCase()}</span>
               <span>{translations[code].langName}</span>
-            </button>
+            </Link>
           </li>
         ))}
       </ul>
@@ -74,7 +76,7 @@ function LanguageMenu() {
 }
 
 export default function Header() {
-  const { t } = useI18n();
+  const { t, lp } = useI18n();
   const location = useLocation();
   const topbarRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
@@ -102,12 +104,12 @@ export default function Header() {
     };
   }, []);
 
-  const navClass = (path) => `nav-link${location.pathname === path ? ' active' : ''}`;
+  const navClass = (path) => `nav-link${stripLang(location.pathname) === path ? ' active' : ''}`;
 
   return (
     <div ref={topbarRef} className={`topbar${scrolled ? ' is-scrolled' : ''}`}>
       <div className="topbar-inner">
-        <Link to="/" className="brand" aria-label="Holoptic Private AI home">
+        <Link to={lp('/')} className="brand" aria-label="Holoptic Private AI home">
           <Emblem intro />
           <span className="brand-name">
             HOLOPTIC
@@ -116,16 +118,16 @@ export default function Header() {
         </Link>
 
         <nav className="nav">
-          <Link to="/" className={navClass('/')}>
+          <Link to={lp('/')} className={navClass('/')}>
             {t('navHome')}
           </Link>
-          <Link to="/pricing" className={navClass('/pricing')}>
+          <Link to={lp('/pricing')} className={navClass('/pricing')}>
             {t('navPricing')}
           </Link>
-          <Link to="/contact" className={navClass('/contact')}>
+          <Link to={lp('/contact')} className={navClass('/contact')}>
             {t('navContact')}
           </Link>
-          <Link to="/contact" className="nav-quote">
+          <Link to={lp('/contact')} className="nav-quote">
             {t('navQuote')}
           </Link>
           <LanguageMenu />

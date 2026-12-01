@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../context/I18nContext';
 
 export default function Pricing() {
-  const { t } = useI18n();
+  const { t, lp } = useI18n();
 
   return (
     <main>
@@ -31,7 +31,7 @@ export default function Pricing() {
               <li>{t('pricingP1L4')}</li>
               <li>{t('pricingP1L5')}</li>
             </ul>
-            <Link to="/contact" className="button button-gold">
+            <Link to={lp('/contact')} className="button button-gold">
               {t('navQuote')} <span aria-hidden="true">→</span>
             </Link>
           </article>
@@ -46,7 +46,7 @@ export default function Pricing() {
               <li>{t('pricingP2L3')}</li>
               <li>{t('pricingP2L4')}</li>
             </ul>
-            <a className="button button-line" href="/#models">
+            <a className="button button-line" href={`${lp('/')}#models`}>
               {t('modelsTitle')}
             </a>
           </article>

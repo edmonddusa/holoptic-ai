@@ -137,7 +137,7 @@ h1, h2 { font-family: var(--serif); letter-spacing: -0.04em; }
   transform: none;
   transition: opacity 0.2s, transform 0.2s;
 }
-.lang-menu button {
+.lang-menu a {
   display: flex;
   align-items: baseline;
   gap: 14px;
@@ -152,9 +152,9 @@ h1, h2 { font-family: var(--serif); letter-spacing: -0.04em; }
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s;
 }
-.lang-menu button:hover,
-.lang-menu button:focus-visible { background: rgba(201, 164, 108, 0.08); color: #f8f4ec; outline: none; }
-.lang-menu button[aria-current="true"] { border-left-color: var(--gold); color: #f8f4ec; }
+.lang-menu a:hover,
+.lang-menu a:focus-visible { background: rgba(201, 164, 108, 0.08); color: #f8f4ec; outline: none; }
+.lang-menu a[aria-current="true"] { border-left-color: var(--gold); color: #f8f4ec; }
 .lang-code {
   min-width: 22px;
   font-size: 11px;

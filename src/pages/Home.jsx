@@ -42,7 +42,7 @@ function Cards({ t, prefix, tags }) {
 }
 
 export default function Home() {
-  const { t } = useI18n();
+  const { t, lp } = useI18n();
 
   return (
     <main>
@@ -58,10 +58,10 @@ export default function Home() {
             <p className="hero-lead rise rise-3">{t('homeLead')}</p>
 
             <div className="hero-actions rise rise-4">
-              <Link to="/contact" className="button button-gold">
+              <Link to={lp('/contact')} className="button button-gold">
                 {t('homeCta1')} <span aria-hidden="true">→</span>
               </Link>
-              <Link to="/pricing" className="button button-outline">
+              <Link to={lp('/pricing')} className="button button-outline">
                 {t('homeCta2')}
               </Link>
             </div>
@@ -129,7 +129,7 @@ export default function Home() {
       <section className="cta-section">
         <div className="container cta-inner">
           <p>{t('homeNote')}</p>
-          <Link to="/contact" className="button button-gold">
+          <Link to={lp('/contact')} className="button button-gold">
             {t('navQuote')} <span aria-hidden="true">→</span>
           </Link>
         </div>
