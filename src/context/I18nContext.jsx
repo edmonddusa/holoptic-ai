@@ -28,16 +28,28 @@ function translator(lang) {
   return (key) => dict[key] ?? translations.en[key] ?? key;
 }
 
-// The <head> facts for one page: canonical URL and hreflang alternates.
+// Which translation keys hold each page's search title and description.
+const META = { '/': 'Home', '/pricing': 'Pricing', '/contact': 'Contact' };
+
+// The <head> facts for one page: title, description, canonical URL and the
+// hreflang alternates. Shared by the browser and the build-time pre-render.
 export function pageHead(lang, basePath) {
+  const t = translator(lang);
+  const page = META[basePath] ?? 'Home';
   return {
     lang,
+    title: t(`meta${page}Title`),
+    description: t(`meta${page}Desc`),
     canonical: SITE + localize(lang, basePath),
     alternates: [
       ...LANGUAGES.map((l) => [l.code, SITE + localize(l.code, basePath)]),
       ['x-default', SITE + basePath],
     ],
   };
+}
+
+function setMeta(name, content) {
+  document.querySelector(`meta[name="${name}"]`)?.setAttribute('content', content);
 }
 
 function setLink(rel, href) {
@@ -50,12 +62,15 @@ function setLink(rel, href) {
   el.href = href;
 }
 
-// Keeps <html lang>, the canonical URL and the hreflang alternates in step
-// with the page and language.
+// Keeps <html lang>, the title, description, canonical URL and hreflang
+// alternates in step with the page and language. The pre-rendered HTML
+// already carries the same tags for the first page.
 function useDocumentLanguage(lang, basePath) {
   useEffect(() => {
     const head = pageHead(lang, basePath);
     document.documentElement.lang = lang;
+    document.title = head.title;
+    setMeta('description', head.description);
     setLink('canonical', head.canonical);
     document.querySelectorAll('link[data-hreflang]').forEach((el) => el.remove());
     for (const [code, href] of head.alternates) {

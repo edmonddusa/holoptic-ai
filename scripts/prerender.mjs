@@ -20,6 +20,9 @@ const { render, pageHead, PAGES, LANGUAGES, localize } = await import(
 
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 
+const escapeHtml = (s) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 // Replaces exactly one match, so a template change cannot silently skip a tag.
 function replaceOnce(html, pattern, replacement, what) {
   const matches = html.match(new RegExp(pattern.source, pattern.flags + 'g'));
@@ -32,6 +35,13 @@ function replaceOnce(html, pattern, replacement, what) {
 function page(url, head) {
   let html = template;
   html = replaceOnce(html, /<html lang="[^"]*">/, `<html lang="${head.lang}">`, '<html lang>');
+  html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(head.title)}</title>`, '<title>');
+  html = replaceOnce(
+    html,
+    /<meta name="description" content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${escapeHtml(head.description)}" />`,
+    'meta description',
+  );
   html = replaceOnce(
     html,
     /<link rel="canonical" href="[^"]*"\s*\/?>/,

@@ -115,7 +115,7 @@ The site is available in English, Hungarian, Swedish, German, French, Italian an
 - **Detection:** on the first English URL of a visit, the visitor is sent to their saved choice (`localStorage` key `lang`) or, failing that, the first supported language in their browser settings. Prefixed URLs are never redirected.
 - **Switching:** each option in the header's language menu is a real link to the same page in that language, and choosing one saves it.
 - **Text:** all text is in `src/i18n/translations.js`, one flat object per language (`navHome`, `heroPill1`, `pricingTitle`, …). Components read it with `const { t } = useI18n()` and `t('key')`. A key missing from a language falls back to English, and a key missing everywhere shows as the key name itself, which makes gaps easy to spot.
-- **SEO:** `LangLayout` in `src/context/I18nContext.jsx` sets `<html lang>`, the canonical URL and `hreflang` alternates for every page.
+- **SEO:** `pageHead()` in `src/context/I18nContext.jsx` gives each page its `<html lang>`, title, description, canonical URL and `hreflang` alternates; the pre-render writes them into each page's HTML and `LangLayout` keeps them in step as visitors navigate. Titles and descriptions are the `metaHomeTitle` / `metaHomeDesc` (and `Pricing`, `Contact`) keys in `translations.js`. Keep titles near 60 characters and descriptions near 150, which is what search results show.
 
 To add a language, add it to `LANGUAGES` in `src/i18n/languages.js` and add its dictionary to `translations.js`.
 

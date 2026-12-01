@@ -7,6 +7,14 @@ export const translations = {
     navQuote: "Get a quote",
     langLabel: "Language",
 
+    // Search results and link previews: title and description per page.
+    metaHomeTitle: "Private Local AI for Your Business | Holoptic",
+    metaHomeDesc: "Plug-and-play local AI that runs inside your own network: private, offline, no API bills. Built for SMEs, law and accounting firms, and engineering teams.",
+    metaPricingTitle: "Local AI Pricing: €600 Setup + ~€3,000 Hardware | Holoptic",
+    metaPricingDesc: "Simple, transparent pricing: hardware at cost (about €3,000 for a 128GB Ryzen AI Max+ 395 build) plus €600 for secure Linux setup and hardening.",
+    metaContactTitle: "Contact – Get a Quote for Local AI | Holoptic",
+    metaContactDesc: "Tell me what you want to run and whether you need fully offline operation, and I'll propose a secure, practical local AI setup. Based in Budapest.",
+
     heroPill1: "Private • Offline",
     heroPill2: "No API bills",
     heroPill3: "EU data sovereignty",
@@ -110,6 +118,14 @@ export const translations = {
     navContact: "Kapcsolat",
     navQuote: "Ajánlatkérés",
     langLabel: "Nyelv",
+
+    // Search results and link previews: title and description per page.
+    metaHomeTitle: "Privát, helyi AI a cégednek | Holoptic",
+    metaHomeDesc: "Csatlakoztatod és működik: helyi AI a saját hálózatodban, privát, offline és API-díjak nélkül. Kkv-knak, ügyvédi és könyvelőirodáknak, mérnökcsapatoknak.",
+    metaPricingTitle: "Helyi AI árak: 600 € telepítés + kb. 3 000 € hardver | Holoptic",
+    metaPricingDesc: "Átlátható árazás: hardver önköltségen (kb. 3 000 €, Ryzen AI Max+ 395, 128 GB) plusz 600 € a biztonságos Linux telepítésért és hardeningért.",
+    metaContactTitle: "Kapcsolat – Kérj ajánlatot helyi AI-ra | Holoptic",
+    metaContactDesc: "Írd meg, mit szeretnél futtatni és kell-e teljesen offline működés, és biztonságos, gyakorlati helyi AI megoldást javaslok. Budapesti székhely.",
 
     heroPill1: "Privát • Offline",
     heroPill2: "Nincs API díj",
@@ -215,6 +231,14 @@ export const translations = {
     navQuote: "Begär offert",
     langLabel: "Språk",
 
+    // Search results and link previews: title and description per page.
+    metaHomeTitle: "Privat, lokal AI för ditt företag | Holoptic",
+    metaHomeDesc: "Anslut och kör: lokal AI i ditt eget nätverk – privat, offline och utan API-kostnader. För småföretag, advokat- och redovisningsbyråer samt ingenjörsteam.",
+    metaPricingTitle: "Lokal AI-priser: €600 setup + ca €3,000 hårdvara | Holoptic",
+    metaPricingDesc: "Enkel, transparent prissättning: hårdvara till självkostnad (ca €3,000, Ryzen AI Max+ 395, 128GB) plus €600 för säker Linux-installation och härdning.",
+    metaContactTitle: "Kontakt – Begär offert på lokal AI | Holoptic",
+    metaContactDesc: "Berätta vad du vill köra och om du behöver helt offline drift, så föreslår jag en säker och praktisk lokal AI-lösning. Baserad i Budapest.",
+
     heroPill1: "Privat • Offline",
     heroPill2: "Inga API kostnader",
     heroPill3: "EU datasuveränitet",
@@ -317,6 +341,14 @@ export const translations = {
     navContact: "Kontakt",
     navQuote: "Angebot anfordern",
     langLabel: "Sprache",
+
+    // Search results and link previews: title and description per page.
+    metaHomeTitle: "Private, lokale KI für Ihr Unternehmen | Holoptic",
+    metaHomeDesc: "Plug and Play: lokale KI in Ihrem eigenen Netzwerk – privat, offline, ohne API-Kosten. Für KMU, Kanzleien, Steuerbüros und Engineering-Teams.",
+    metaPricingTitle: "Lokale KI: €600 Einrichtung + ca. €3.000 Hardware | Holoptic",
+    metaPricingDesc: "Einfach und transparent: Hardware zum Selbstkostenpreis (ca. €3.000, Ryzen AI Max+ 395, 128GB) plus €600 für sichere Linux-Einrichtung und Härtung.",
+    metaContactTitle: "Kontakt – Angebot für lokale KI anfordern | Holoptic",
+    metaContactDesc: "Sagen Sie mir, was Sie ausführen möchten und ob Sie komplett offline arbeiten müssen. Ich schlage eine sichere, praktische Lösung vor. Sitz in Budapest.",
 
     heroPill1: "Privat • Offline",
     heroPill2: "Keine API-Kosten",
@@ -421,6 +453,14 @@ export const translations = {
     navQuote: "Demander un devis",
     langLabel: "Langue",
 
+    // Search results and link previews: title and description per page.
+    metaHomeTitle: "IA locale et privée pour votre entreprise | Holoptic",
+    metaHomeDesc: "Plug and play : une IA locale dans votre réseau, privée, hors ligne et sans frais d'API. Pour PME, cabinets d'avocats et comptables, équipes techniques.",
+    metaPricingTitle: "IA locale : 600 € installation + ~3 000 € matériel | Holoptic",
+    metaPricingDesc: "Tarifs simples et transparents : matériel à prix coûtant (environ 3 000 €, Ryzen AI Max+ 395, 128 Go) plus 600 € pour l'installation Linux sécurisée.",
+    metaContactTitle: "Contact – Demander un devis IA locale | Holoptic",
+    metaContactDesc: "Dites-moi ce que vous voulez exécuter et si un fonctionnement entièrement hors ligne est nécessaire : je proposerai une solution sûre et pratique.",
+
     heroPill1: "Privé • Hors ligne",
     heroPill2: "Pas de frais d'API",
     heroPill3: "Souveraineté des données UE",
@@ -524,6 +564,14 @@ export const translations = {
     navQuote: "Richiedi preventivo",
     langLabel: "Lingua",
 
+    // Search results and link previews: title and description per page.
+    metaHomeTitle: "IA locale e privata per la tua azienda | Holoptic",
+    metaHomeDesc: "Plug and play: IA locale nella tua rete, privata, offline e senza costi API. Per PMI, studi legali e commercialisti, team di ingegneria.",
+    metaPricingTitle: "IA locale: €600 installazione + circa €3.000 hardware | Holoptic",
+    metaPricingDesc: "Prezzi semplici e trasparenti: hardware a prezzo di costo (circa €3.000, Ryzen AI Max+ 395, 128GB) più €600 per installazione Linux sicura e hardening.",
+    metaContactTitle: "Contatto – Richiedi un preventivo IA locale | Holoptic",
+    metaContactDesc: "Dimmi cosa vuoi eseguire e se ti serve un funzionamento completamente offline: ti proporrò una soluzione sicura e pratica. Con sede a Budapest.",
+
     heroPill1: "Privato • Offline",
     heroPill2: "Nessun costo API",
     heroPill3: "Sovranità dei dati UE",
@@ -626,6 +674,14 @@ export const translations = {
     navContact: "Contacto",
     navQuote: "Solicitar presupuesto",
     langLabel: "Idioma",
+
+    // Search results and link previews: title and description per page.
+    metaHomeTitle: "IA local y privada para tu empresa | Holoptic",
+    metaHomeDesc: "Plug and play: IA local dentro de tu propia red, privada, sin conexión y sin costos de API. Para pymes, despachos de abogados y contables, equipos técnicos.",
+    metaPricingTitle: "IA local: €600 instalación + ~€3.000 hardware | Holoptic",
+    metaPricingDesc: "Precios simples y transparentes: hardware a precio de coste (aprox. €3.000, Ryzen AI Max+ 395, 128GB) más €600 por instalación Linux segura y hardening.",
+    metaContactTitle: "Contacto – Solicita presupuesto de IA local | Holoptic",
+    metaContactDesc: "Dime qué quieres ejecutar y si necesitas operación completamente sin conexión, y te propondré una solución segura y práctica. Con sede en Budapest.",
 
     heroPill1: "Privado • Sin conexión",
     heroPill2: "Sin costos de API",
