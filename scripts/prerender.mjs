@@ -109,12 +109,20 @@ for (const { code } of LANGUAGES) {
   }
 }
 
-// No <lastmod>: a build date on every URL would claim changes that did
-// not happen, and search engines learn to ignore an inaccurate one.
+// The last time what the pages serve changed: their text, head tags,
+// structured data or markup. Every URL gets it as <lastmod>, so search
+// engines recrawl after a real change. Bump it when you push such a change;
+// leave it for purely visual tweaks. Never use the build date: it would
+// claim changes that did not happen, and search engines learn to ignore an
+// inaccurate <lastmod>. A date older than a real change is just as wrong:
+// it tells them there is nothing new to crawl.
+const SITE_REVISED = '2026-12-01';
+
 const urlEntry = (head) =>
   [
     '  <url>',
     `    <loc>${head.canonical}</loc>`,
+    `    <lastmod>${SITE_REVISED}</lastmod>`,
     ...head.alternates.map(([code, href]) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${href}"/>`),
     '  </url>',
   ].join('\n');
