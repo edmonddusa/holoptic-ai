@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId } from "react";
 
 // The Holoptic Algiz emblem, drawn inline so its parts can be animated.
 // Same geometry as public/images/holoptic-algiz.svg.
@@ -34,20 +34,14 @@ const RUNE = ["M100 173V22", "M100 101L59 61", "M100 101L141 61"];
 const RUNE_HIGHLIGHT = ["M100 171V25", "M100 101L61 63", "M100 101L139 63"];
 const MARKS = ["M183 100H198", "M100 183V198", "M17 100H2", "M100 17V2"];
 
+// The intro draws the emblem on the first page of a visit. Whether it plays is
+// decided by an inline script in index.html, before the first paint, which
+// puts the em-intro class on <html>. Deciding it here, after hydration, showed
+// the finished emblem first and then wiped it to draw it again.
 const INTRO_KEY = "holoptic-emblem-drawn";
-
-// Draw the emblem on the first page of a visit only.
-function shouldDraw() {
-  // Never in the build-time pre-render, which has no browser.
-  if (typeof window === "undefined") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    return false;
-  try {
-    return !sessionStorage.getItem(INTRO_KEY);
-  } catch {
-    return false;
-  }
-}
+const INTRO_CLASS = "em-intro";
+// Longest step of the intro in styles.css: marks at 1.6s + 0.5s.
+const INTRO_MS = 2200;
 
 export default function Emblem({ className = "", intro = false }) {
   const id = useId().replace(/:/g, "");
@@ -55,25 +49,23 @@ export default function Emblem({ className = "", intro = false }) {
   const runeMetal = `em-rune-${id}`;
   const shineMask = `em-shine-mask-${id}`;
   const shineBand = `em-shine-band-${id}`;
-  // Decided after the first render, so it matches the pre-rendered HTML
-  // (always the finished emblem) when the page is hydrated.
-  const [drawing, setDrawing] = useState(false);
   useEffect(() => {
-    if (intro && shouldDraw()) setDrawing(true);
-  }, [intro]);
-  useEffect(() => {
-    if (!drawing) return;
+    const root = document.documentElement;
+    if (!intro || !root.classList.contains(INTRO_CLASS)) return;
     try {
       sessionStorage.setItem(INTRO_KEY, "1");
     } catch {
       // Storage unavailable: the intro simply plays again next time.
     }
-  }, [drawing]);
+    // Once drawn, drop the class, so a later remount doesn't draw it again.
+    const done = setTimeout(() => root.classList.remove(INTRO_CLASS), INTRO_MS);
+    return () => clearTimeout(done);
+  }, [intro]);
 
   return (
     <svg
       viewBox="0 0 200 200"
-      className={`emblem ${className}${drawing ? " is-drawing" : ""}`}
+      className={`emblem ${className}`}
       aria-hidden="true"
       focusable="false"
     >
