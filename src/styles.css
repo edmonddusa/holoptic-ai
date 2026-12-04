@@ -417,7 +417,8 @@ h1, h2 { font-family: var(--serif); letter-spacing: -0.04em; }
 
 /* ---------- Pricing ---------- */
 
-.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.plan-grid .plan { padding: 36px 32px; }
 .plan {
   display: flex;
   flex-direction: column;
@@ -426,7 +427,7 @@ h1, h2 { font-family: var(--serif); letter-spacing: -0.04em; }
   border: 1px solid #e1d9ce;
   border-top: 3px solid var(--gold);
 }
-.plan h2 { font-size: 28px; line-height: 1.3; margin: 16px 0 14px; }
+.plan h2 { font-size: 26px; line-height: 1.3; margin: 16px 0 14px; }
 .plan > p:not(.kicker) { font-size: 15px; line-height: 1.8; color: var(--muted); }
 .check-list { flex: 1; margin: 10px 0 30px; padding: 0; list-style: none; }
 .check-list li {

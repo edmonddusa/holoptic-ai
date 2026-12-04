@@ -80,23 +80,45 @@ export function structuredData(lang, basePath, head) {
     graph.push(breadcrumb);
   }
 
-  // The setup service with its fixed price, as shown on the Pricing page.
-  // The hardware price is an estimate ("about €3,000"), so it stays text.
+  // The services with their prices, as shown on the Pricing page: setup at a
+  // fixed price, MCP servers at an hourly rate. The hardware price is an
+  // estimate ("about €3,000"), so it stays text.
   if (basePath === '/pricing') {
-    webpage.mainEntity = {
-      '@type': 'Service',
-      name: t('pricingP1Title'),
-      description: t('pricingP1Lead'),
-      serviceType: 'Local AI system setup and hardening',
-      provider: { '@id': ORG },
-      areaServed: 'Worldwide',
-      offers: {
-        '@type': 'Offer',
-        price: '600',
-        priceCurrency: 'EUR',
-        url: head.canonical,
+    webpage.mainEntity = [
+      {
+        '@type': 'Service',
+        name: t('pricingP1Title'),
+        description: t('pricingP1Lead'),
+        serviceType: 'Local AI system setup and hardening',
+        provider: { '@id': ORG },
+        areaServed: 'Worldwide',
+        offers: {
+          '@type': 'Offer',
+          price: '600',
+          priceCurrency: 'EUR',
+          url: head.canonical,
+        },
       },
-    };
+      {
+        '@type': 'Service',
+        name: t('pricingP3Title'),
+        description: t('pricingP3Lead'),
+        serviceType: 'Custom MCP server development',
+        provider: { '@id': ORG },
+        areaServed: 'Worldwide',
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'EUR',
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: '50',
+            priceCurrency: 'EUR',
+            unitCode: 'HUR',
+          },
+          url: head.canonical,
+        },
+      },
+    ];
   }
 
   return { '@context': 'https://schema.org', '@graph': graph };

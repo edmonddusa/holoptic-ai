@@ -114,7 +114,7 @@ On every push to `main`, the build job runs `scripts/indexnow.mjs`. It compares 
 ### Changing page text
 
 1. Edit `src/i18n/translations.js`. English is the fallback for missing keys.
-2. If the change alters what a page is about, or a price, update that page's `meta…Title` and `meta…Desc` keys too, in every language. For the setup price, also update `src/i18n/structuredData.js`.
+2. If the change alters what a page is about, or a price, update that page's `meta…Title` and `meta…Desc` keys too, in every language. For the setup price or the MCP hourly rate, also update `src/i18n/structuredData.js`.
 3. Set `SITE_REVISED` in `scripts/prerender.mjs` to today, so the sitemap's `<lastmod>` tells Google to recrawl. Do the same for any change to head tags, structured data or markup on every page.
 4. Push. The deploy notifies IndexNow about the changed pages. For Google, optionally run **URL inspection → Request indexing** on the most important changed URL.
 

@@ -50,6 +50,21 @@ export default function Pricing() {
               {t('modelsTitle')}
             </Link>
           </article>
+
+          <article className="plan">
+            <p className="kicker">03</p>
+            <h2>{t('pricingP3Title')}</h2>
+            <p>{t('pricingP3Lead')}</p>
+            <ul className="check-list">
+              <li>{t('pricingP3L1')}</li>
+              <li>{t('pricingP3L2')}</li>
+              <li>{t('pricingP3L3')}</li>
+              <li>{t('pricingP3L4')}</li>
+            </ul>
+            <Link to={lp('/contact')} className="button button-gold">
+              {t('navQuote')} <span aria-hidden="true">→</span>
+            </Link>
+          </article>
         </div>
       </section>
     </main>

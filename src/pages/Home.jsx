@@ -9,6 +9,9 @@ const MODEL_EXAMPLES = [
   ['ComfyUI', 'Text to image', 'Image editing'],
 ];
 
+// Only the third card (languages) carries tags.
+const INTEG_TAGS = [[], [], ['Rust', 'Java', 'Kotlin', 'TypeScript']];
+
 const iconProps = {
   width: 56,
   height: 56,
@@ -74,6 +77,31 @@ const WHY_ICONS = [
   </svg>,
 ];
 
+const INTEG_ICONS = [
+  // AI node wired to the systems around it
+  <svg key="systems" {...iconProps}>
+    <circle cx="24" cy="24" r="6" />
+    <rect x="4" y="5" width="10" height="8" rx="1" />
+    <rect x="34" y="5" width="10" height="8" rx="1" />
+    <rect x="4" y="35" width="10" height="8" rx="1" />
+    <rect x="34" y="35" width="10" height="8" rx="1" />
+    <path d="M14 13l5.5 6.5M34 13l-5.5 6.5M14 35l5.5-6.5M34 35l-5.5-6.5" />
+  </svg>,
+  // Office box on the left, cloud on the right, one link between them
+  <svg key="local-cloud" {...iconProps}>
+    <path d="M4 40V22l9-7 9 7v18z" />
+    <path d="M10 40v-8h6v8" />
+    <path d="M30 26h12a5 5 0 0 0-1-9.9 7 7 0 0 0-13.5 1.4A4.3 4.3 0 0 0 30 26z" />
+    <path d="M22 32h8l6-6" strokeDasharray="2 3" />
+  </svg>,
+  // Source code brackets
+  <svg key="code" {...iconProps}>
+    <rect x="4" y="8" width="40" height="32" rx="2" />
+    <path d="M4 15h40" />
+    <path d="M18 22l-6 6 6 6M30 22l6 6-6 6M26 21l-4 14" />
+  </svg>,
+];
+
 function SectionHeading({ number, title, lead }) {
   return (
     <div className="section-heading">
@@ -95,7 +123,7 @@ function Cards({ t, prefix, tags, icons, steps, count = 3 }) {
           {icons && <div className="card-icon">{icons[i]}</div>}
           <h3>{t(`${prefix}C${n}Title`)}</h3>
           <p>{t(`${prefix}C${n}Body`)}</p>
-          {tags && (
+          {tags?.[i]?.length > 0 && (
             <ul className="card-tags">
               {tags[i].map((tag) => (
                 <li key={tag}>{tag}</li>
@@ -190,6 +218,13 @@ export default function Home() {
           <SectionHeading number="03" title={t('modelsTitle')} lead={t('modelsLead')} />
           <Cards t={t} prefix="models" tags={MODEL_EXAMPLES} count={4} />
           <p className="section-note">{t('modelsNote')}</p>
+        </div>
+      </section>
+
+      <section className="section section-dark" id="integrations">
+        <div className="container">
+          <SectionHeading number="04" title={t('integTitle')} lead={t('integLead')} />
+          <Cards t={t} prefix="integ" icons={INTEG_ICONS} tags={INTEG_TAGS} />
         </div>
       </section>
 
