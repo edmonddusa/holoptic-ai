@@ -119,6 +119,8 @@ export const translations = {
       "What do you want to achieve with local AI? Example: internal document assistant, coding help, on prem knowledge base",
     formSend: "Send inquiry",
     formEmailDirect: "Or if you prefer, send an email to",
+    formPrivacy:
+      "Your details are sent through Formspree, a US-based form service, and are used only to reply to your enquiry. I don't share them or add you to any mailing list. To have them deleted, email {email}.",
     formNotice:
       "This demo shows a success message locally. Hook it up to your backend to receive leads.",
     formThanksTitle: "Thanks",
@@ -248,6 +250,8 @@ export const translations = {
       "Mit szeretnél elérni a helyi AI-val? Példa: belső dokumentum asszisztens, kódolás, helyi tudásbázis",
     formSend: "Küldés",
     formEmailDirect: "Vagy ha szeretnéd, küldj emailt ide:",
+    formPrivacy:
+      "Az adataidat a Formspree, egy amerikai űrlapszolgáltató továbbítja, és kizárólag a megkeresésedre adott válaszhoz használom fel. Nem adom tovább őket, és nem veszlek fel levelezőlistára. Törlésüket az {email} címen kérheted.",
     formNotice:
       "Ez a demo csak helyben jelzi a sikert. Backendre kötve érkeznek be a leadek.",
     formThanksTitle: "Köszönöm",
@@ -377,6 +381,8 @@ export const translations = {
       "Vad vill du uppnå med lokal AI? Exempel: dokumentassistent, kodhjälp, lokal kunskapsbas",
     formSend: "Skicka förfrågan",
     formEmailDirect: "Eller om du föredrar, skicka ett mail till",
+    formPrivacy:
+      "Dina uppgifter skickas via Formspree, en amerikansk formulärtjänst, och används endast för att svara på din förfrågan. Jag delar dem inte och lägger inte till dig i någon e-postlista. Om du vill att de raderas, mejla {email}.",
     formNotice:
       "Den här demon visar bara ett lokalt OK. Koppla till backend för att ta emot leads.",
     formThanksTitle: "Tack",
@@ -505,6 +511,8 @@ export const translations = {
       "Was möchten Sie mit lokaler KI erreichen? Beispiel: interner Dokumentenassistent, Coding-Hilfe, lokale Wissensdatenbank",
     formSend: "Anfrage senden",
     formEmailDirect: "Oder wenn Sie möchten, senden Sie eine E-Mail an",
+    formPrivacy:
+      "Ihre Angaben werden über Formspree, einen US-amerikanischen Formulardienst, übermittelt und ausschließlich zur Beantwortung Ihrer Anfrage verwendet. Ich gebe sie nicht weiter und nehme Sie in keine Mailingliste auf. Für eine Löschung schreiben Sie an {email}.",
     formNotice:
       "Diese Demo zeigt nur eine lokale Erfolgsmeldung. Verbinden Sie sie mit Ihrem Backend, um Leads zu erhalten.",
     formThanksTitle: "Danke",
@@ -633,6 +641,8 @@ export const translations = {
       "Que voulez-vous accomplir avec l'IA locale ? Exemple : assistant de documents internes, aide au codage, base de connaissances sur site",
     formSend: "Envoyer la demande",
     formEmailDirect: "Ou si vous préférez, envoyez un e-mail à",
+    formPrivacy:
+      "Vos données sont transmises via Formspree, un service de formulaires basé aux États-Unis, et servent uniquement à répondre à votre demande. Je ne les partage pas et ne vous inscris à aucune liste de diffusion. Pour les faire supprimer, écrivez à {email}.",
     formNotice:
       "Cette démo affiche uniquement un message de succès local. Connectez-la à votre backend pour recevoir des prospects.",
     formThanksTitle: "Merci",
@@ -761,6 +771,8 @@ export const translations = {
       "Cosa vuoi ottenere con l'IA locale? Esempio: assistente documenti interni, aiuto nella codifica, base di conoscenza on-premise",
     formSend: "Invia richiesta",
     formEmailDirect: "Oppure, se preferisci, invia un'email a",
+    formPrivacy:
+      "I tuoi dati vengono inviati tramite Formspree, un servizio di moduli con sede negli Stati Uniti, e utilizzati solo per rispondere alla tua richiesta. Non li condivido e non ti iscrivo ad alcuna mailing list. Per chiederne la cancellazione, scrivi a {email}.",
     formNotice:
       "Questa demo mostra solo un messaggio di successo locale. Collegala al tuo backend per ricevere lead.",
     formThanksTitle: "Grazie",
@@ -889,6 +901,8 @@ export const translations = {
       "¿Qué quieres lograr con IA local? Ejemplo: asistente de documentos internos, ayuda de codificación, base de conocimiento en las instalaciones",
     formSend: "Enviar consulta",
     formEmailDirect: "O si prefieres, envía un email a",
+    formPrivacy:
+      "Tus datos se envían a través de Formspree, un servicio de formularios con sede en EE. UU., y se usan solo para responder a tu solicitud. No los comparto ni te añado a ninguna lista de correo. Para solicitar su eliminación, escribe a {email}.",
     formNotice:
       "Esta demo solo muestra un mensaje de éxito local. Conéctala a tu backend para recibir leads.",
     formThanksTitle: "Gracias",

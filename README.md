@@ -67,11 +67,12 @@ The dev server runs at <http://localhost:5173> (or the next free port) and reloa
 │   │   ├── Layout.jsx         # Header, scrolling content area, Footer
 │   │   ├── Header.jsx         # Logo, navigation, language menu
 │   │   ├── Emblem.jsx         # Animated inline Holoptic logo
+│   │   ├── ProjectorField.jsx # Contact page background: soft gold dots that drift and react to the pointer
 │   │   └── Footer.jsx         # Copyright and "back to top"
 │   └── pages/
 │       ├── Home.jsx           # Hero, hardware package, why / setup / models
 │       ├── Pricing.jsx
-│       └── Contact.jsx        # Enquiry form
+│       └── Contact.jsx        # Enquiry form (unfolds in) with privacy note
 ├── scripts/prerender.mjs      # Writes each page × language as static HTML after the build
 └── .github/workflows/deploy.yml  # Builds and deploys on every push to main (separate build and deploy jobs)
 ```
@@ -135,6 +136,10 @@ To add a language, add it to `LANGUAGES` in `src/i18n/languages.js` and add its 
 ## Contact form
 
 The Contact page posts to [Formspree](https://formspree.io/) (form `maqdeebp`, the same form holoptic.org uses) with `fetch`, so the visitor stays on the page and sees a thank-you message. Submissions arrive by email. Each enquiry includes a hidden `source=ai.holoptic.org` field; holoptic.org's form sends `source=holoptic.org`, so you can tell which site an enquiry came from.
+
+Under the form is a privacy note (`formPrivacy` in `translations.js`), adapted from holoptic.org's: details go through Formspree, a US-based service, are used only to reply, and can be deleted on request by email.
+
+The form unfolds onto the page like a sheet of paper, and behind it `ProjectorField.jsx` draws soft gold and bronze dots (holoptic.org's "What we do" colours) that drift, twinkle, move away from the pointer and spring back. Tune them in the `PARTICLES` table and the pointer constants at the top of that file. With reduced motion turned on, both effects are off and the background is a still frame.
 
 ## Styling
 

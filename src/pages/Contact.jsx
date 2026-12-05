@@ -1,5 +1,20 @@
 import { useState } from 'react';
 import { useI18n } from '../context/I18nContext';
+import ProjectorField from '../components/ProjectorField';
+
+const EMAIL = 'eddie@holoptic.org';
+
+// Puts a mailto link where the text says {email}.
+function withEmail(text, email) {
+  const [before, after = ''] = text.split('{email}');
+  return (
+    <>
+      {before}
+      <a href={`mailto:${email}`}>{email}</a>
+      {after}
+    </>
+  );
+}
 
 export default function Contact() {
   const { t } = useI18n();
@@ -40,8 +55,9 @@ export default function Contact() {
         </div>
       </header>
 
-      <section className="section section-light">
-        <div className="container">
+      <section className="section contact-section">
+        <ProjectorField className="contact-projector" />
+        <div className="container contact-stage">
           <div className="contact-panel">
             <form
               id="leadForm"
@@ -72,9 +88,10 @@ export default function Contact() {
                   {t('formSend')} <span aria-hidden="true">→</span>
                 </button>
                 <p>
-                  {t('formEmailDirect')} <a href="mailto:eddie@holoptic.org">eddie@holoptic.org</a>
+                  {t('formEmailDirect')} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
                 </p>
               </div>
+              <p className="full form-privacy">{withEmail(t('formPrivacy'), EMAIL)}</p>
             </form>
 
             {submitted && (

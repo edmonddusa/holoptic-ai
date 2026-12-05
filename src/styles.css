@@ -458,6 +458,58 @@ h1, h2 { font-family: var(--serif); letter-spacing: -0.04em; }
   background: #fff;
   border: 1px solid #e1d9ce;
 }
+/* White section with gold particles drifting behind the form
+   (src/components/ProjectorField.jsx). */
+.contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+}
+.contact-projector {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.contact-section .contact-panel { box-shadow: 0 24px 60px rgba(125, 92, 46, 0.14); }
+
+/* The panel unfolds like a sheet of paper: hinged at its top edge, it swings
+   down flat, overshoots a touch and settles. The shade on the sheet lifts as
+   it opens out; then the fields rise in one by one. */
+.contact-stage { perspective: 1600px; }
+.contact-panel {
+  position: relative;
+  transform-origin: 50% 0;
+  animation: unfold 1.1s cubic-bezier(0.25, 0.8, 0.25, 1) 0.3s backwards;
+}
+.contact-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(9, 26, 43, 0.06), rgba(9, 26, 43, 0.32));
+  opacity: 0;
+  animation: unfold-shade 1.1s ease-out 0.3s backwards;
+}
+@keyframes unfold {
+  0% { opacity: 0; transform: rotateX(-82deg); }
+  25% { opacity: 1; }
+  72% { transform: rotateX(5deg); }
+  100% { transform: none; }
+}
+@keyframes unfold-shade { from { opacity: 1; } }
+.contact-form > * { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.contact-form > :nth-child(2) { animation-delay: 0.95s; }
+.contact-form > :nth-child(3) { animation-delay: 1.01s; }
+.contact-form > :nth-child(4) { animation-delay: 1.07s; }
+.contact-form > :nth-child(5) { animation-delay: 1.13s; }
+.contact-form > :nth-child(6) { animation-delay: 1.19s; }
+.contact-form > :nth-child(7) { animation-delay: 1.25s; }
+.contact-form > :nth-child(8) { animation-delay: 1.31s; }
 .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .contact-form .full { grid-column: 1 / -1; }
 .contact-form input,
@@ -487,6 +539,20 @@ h1, h2 { font-family: var(--serif); letter-spacing: -0.04em; }
 .form-actions a {
   color: var(--gold-text);
   font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Privacy note under the form, as on holoptic.org. */
+.form-privacy {
+  margin: 4px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #e6e1d8;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.form-privacy a {
+  color: var(--gold-text);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -568,7 +634,10 @@ h1, h2 { font-family: var(--serif); letter-spacing: -0.04em; }
 
 @media (prefers-reduced-motion: reduce) {
   .rise,
-  .form-done { animation: none; }
+  .form-done,
+  .contact-panel,
+  .contact-panel::after,
+  .contact-form > * { animation: none; }
   .card::before,
   .card-icon,
   .button { transition: none; }
