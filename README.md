@@ -11,7 +11,7 @@ The site is a single-page React app built with Vite, served as static files from
 | UI        | React 18                                             |
 | Routing   | React Router 6 (`BrowserRouter`)                     |
 | Build     | Vite 5 with `@vitejs/plugin-react`                   |
-| Styling   | Plain CSS (`src/styles.css`) plus some inline styles |
+| Styling   | Plain CSS (`src/styles.css`)                         |
 | Text      | Own translation dictionary, 7 languages              |
 | Forms     | Formspree                                            |
 | Analytics | Umami Cloud                                          |
@@ -56,24 +56,28 @@ The dev server runs at <http://localhost:5173> (or the next free port) and reloa
 │   ├── main.jsx               # Entry point: mounts <App/> and imports index.css
 │   ├── App.jsx                # Route table (one tree, optional language prefix) and PAGES list
 │   ├── entry-server.jsx       # Build-time entry that renders one URL to HTML
-│   ├── index.css              # Imports styles.css, plus a few extras
+│   ├── index.css              # Imports styles.css
 │   ├── styles.css             # Theme variables and nearly all styles
 │   ├── context/
 │   │   └── I18nContext.jsx    # LangLayout route element: language from the URL, detection, t(), SEO tags
 │   ├── i18n/
 │   │   ├── languages.js       # Supported languages and URL helpers (localize, stripLang)
-│   │   └── translations.js    # All text, one flat dictionary per language
+│   │   ├── translations.js    # All text, one flat dictionary per language
+│   │   └── structuredData.js  # schema.org JSON-LD for each page
 │   ├── components/
 │   │   ├── Layout.jsx         # Header, scrolling content area, Footer
 │   │   ├── Header.jsx         # Logo, navigation, language menu
 │   │   ├── Emblem.jsx         # Animated inline Holoptic logo
-│   │   ├── ProjectorField.jsx # Contact page background: soft gold dots that drift and react to the pointer
+│   │   ├── PhoneDots.jsx      # Phone number drawn as animated dots (Contact)
 │   │   └── Footer.jsx         # Copyright and "back to top"
 │   └── pages/
 │       ├── Home.jsx           # Hero, hardware package, why / setup / models
 │       ├── Pricing.jsx
-│       └── Contact.jsx        # Enquiry form (unfolds in) with privacy note
-├── scripts/prerender.mjs      # Writes each page × language as static HTML after the build
+│       └── Contact.jsx        # Phone number, enquiry form (unfolds in) and privacy note
+├── scripts/
+│   ├── prerender.mjs          # Writes each page × language as static HTML after the build
+│   └── indexnow.mjs           # Lists the pages that changed, for IndexNow
+├── docs/SEO.md                # Search engines and link previews: setup and maintenance
 └── .github/workflows/deploy.yml  # Builds and deploys on every push to main (separate build and deploy jobs)
 ```
 
@@ -139,23 +143,34 @@ The Contact page posts to [Formspree](https://formspree.io/) (form `maqdeebp`, t
 
 Under the form is a privacy note (`formPrivacy` in `translations.js`), adapted from holoptic.org's: details go through Formspree, a US-based service, are used only to reply, and can be deleted on request by email.
 
-The form unfolds onto the page like a sheet of paper, and behind it `ProjectorField.jsx` draws soft gold and bronze dots (holoptic.org's "What we do" colours) that drift, twinkle, move away from the pointer and spring back. Tune them in the `PARTICLES` table and the pointer constants at the top of that file. With reduced motion turned on, both effects are off and the background is a still frame.
+The form unfolds onto the page like a sheet of paper; with reduced motion turned on, it simply appears.
+
+At the top of the form card, `PhoneDots.jsx` draws the phone number as a cloud of ink dots on a canvas, so it can't be selected, copied or read from the page text by scrapers. The number is stored XOR-encoded in `ENCODED` at the top of that file, so the plain digits never appear in the built JavaScript or the pre-rendered pages; to change it, encode the new number the same way. The dots alternate between `phoneTalk` ("Let's talk", ~2 s, `WORD_MS`) and the number (15 s, `NUMBER_MS`), with a gold band sweeping across, and pointing at the canvas jumps to the number. With reduced motion turned on, the number is shown still.
+
+`PhoneDots.jsx` is a copy of the same file in the holoptic.org repository; keep the two in step. It is the page's only animation besides the unfolding form: the Contact section is plain white, and sits 40px below the hero (28px on narrow screens) rather than the usual 100px.
 
 ## Styling
 
-Nearly all styles are in `src/styles.css`; `src/index.css` imports it and adds a few extras. Some layout and color details are inline `style` props in the components.
+All styles are in `src/styles.css`; `src/index.css` only imports it. The only inline `style` props are the layout of the scrolling content area (`Layout.jsx`) and the `--i` stagger index in `Emblem.jsx`.
 
-The dark theme is set with CSS custom properties on `:root`:
+The pages use holoptic.org's palette: navy for the header, hero and footer, white and cream content sections, gold accents. The theme is set with CSS custom properties on `:root`:
 
-| Variable   | Value                    | Used for                |
-| ---------- | ------------------------ | ----------------------- |
-| `--bg`     | `#0b0f14`                | Page background         |
-| `--text`   | `#e6edf3`                | Main text               |
-| `--muted`  | `#a8b3c2`                | Secondary text          |
-| `--panel`  | `rgba(255,255,255,0.04)` | Card surfaces           |
-| `--border` | `rgba(255,255,255,0.10)` | Card and header borders |
-| `--radius` | `18px`                   | Card corners            |
-| `--max`    | `1120px`                 | Maximum content width   |
+| Variable          | Value      | Used for                                  |
+| ----------------- | ---------- | ----------------------------------------- |
+| `--navy`          | `#091a2b`  | Header, heroes, dark sections             |
+| `--navy2`         | `#10273b`  | Secondary dark surface                    |
+| `--navy3`         | `#071522`  | Footer                                    |
+| `--gold`          | `#c9a46c`  | Accents, buttons                          |
+| `--gold-deep`     | `#a9814d`  | Kickers, card numbers and icons           |
+| `--gold-text`     | `#8a6a3a`  | Gold links and tags on light backgrounds  |
+| `--cream`         | `#f6f3ed`  | Light sections                            |
+| `--ink`           | `#182b39`  | Main text                                 |
+| `--muted`         | `#64717b`  | Secondary text on light sections          |
+| `--line`          | `#d8d8d1`  | Card grid lines and border                |
+| `--on-dark`       | `#c5d2da`  | Text on dark sections                     |
+| `--on-dark-muted` | `#8fa3b2`  | Secondary text on dark sections           |
+| `--serif`         | `'Libre Baskerville', Georgia, serif` | Headings       |
+| `--max`           | `1160px`   | Maximum content width                     |
 
 ## Logo
 
@@ -187,7 +202,7 @@ Everything about search engines and link previews is documented in [docs/SEO.md]
 
 Every push to `main` deploys automatically through `.github/workflows/deploy.yml`. The workflow runs `npm ci` and `npm run build` on Node 22, uploads `dist/` and publishes it with `actions/deploy-pages`.
 
-Merging or pushing to `main` puts changes live, so run `npm run build && npm run preview` first.
+`main` is protected by the **Protect main** ruleset (Settings → Rules → Rulesets): changes reach it only through a pull request, and force pushes and deleting `main` are blocked. Merging a pull request puts it live, so run `npm run build && npm run preview` first.
 
 Repository settings this relies on:
 
