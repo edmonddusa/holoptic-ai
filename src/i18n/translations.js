@@ -107,6 +107,7 @@ export const translations = {
     pricingP3L2: "For local AI or cloud AI assistants",
     pricingP3L3: "Rust, Java, Kotlin or TypeScript",
     pricingP3L4: "Never Python",
+    phoneTalk: "Let's talk",
 
     contactTitle: "Contact",
     contactLead:
@@ -238,6 +239,7 @@ export const translations = {
     pricingP3L2: "Helyi AI-hoz vagy felhős AI asszisztensekhez",
     pricingP3L3: "Rust, Java, Kotlin vagy TypeScript",
     pricingP3L4: "Soha Python",
+    phoneTalk: "Beszéljünk",
 
     contactTitle: "Kapcsolat",
     contactLead:
@@ -369,6 +371,7 @@ export const translations = {
     pricingP3L2: "För lokal AI eller AI-assistenter i molnet",
     pricingP3L3: "Rust, Java, Kotlin eller TypeScript",
     pricingP3L4: "Aldrig Python",
+    phoneTalk: "Hör av dig",
 
     contactTitle: "Kontakt",
     contactLead:
@@ -499,6 +502,7 @@ export const translations = {
     pricingP3L2: "Für lokale KI oder KI-Assistenten in der Cloud",
     pricingP3L3: "Rust, Java, Kotlin oder TypeScript",
     pricingP3L4: "Niemals Python",
+    phoneTalk: "Sprechen wir",
 
     contactTitle: "Kontakt",
     contactLead:
@@ -629,6 +633,7 @@ export const translations = {
     pricingP3L2: "Pour une IA locale ou des assistants IA dans le cloud",
     pricingP3L3: "Rust, Java, Kotlin ou TypeScript",
     pricingP3L4: "Jamais de Python",
+    phoneTalk: "Parlons-en",
 
     contactTitle: "Contact",
     contactLead:
@@ -759,6 +764,7 @@ export const translations = {
     pricingP3L2: "Per IA locale o assistenti IA nel cloud",
     pricingP3L3: "Rust, Java, Kotlin o TypeScript",
     pricingP3L4: "Mai Python",
+    phoneTalk: "Parliamone",
 
     contactTitle: "Contatto",
     contactLead:
@@ -889,6 +895,7 @@ export const translations = {
     pricingP3L2: "Para IA local o asistentes de IA en la nube",
     pricingP3L3: "Rust, Java, Kotlin o TypeScript",
     pricingP3L4: "Nunca Python",
+    phoneTalk: "Hablemos",
 
     contactTitle: "Contacto",
     contactLead:

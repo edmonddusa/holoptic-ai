@@ -458,23 +458,7 @@ h1, h2 { font-family: var(--serif); letter-spacing: -0.04em; }
   background: #fff;
   border: 1px solid #e1d9ce;
 }
-/* White section with gold particles drifting behind the form
-   (src/components/ProjectorField.jsx). */
-.contact-section {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #fff;
-}
-.contact-projector {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-}
+.contact-section { background: #fff; }
 .contact-section .contact-panel { box-shadow: 0 24px 60px rgba(125, 92, 46, 0.14); }
 
 /* The panel unfolds like a sheet of paper: hinged at its top edge, it swings
@@ -772,4 +756,22 @@ h1, h2 { font-family: var(--serif); letter-spacing: -0.04em; }
   .em-dial { transform: none !important; }
   .em-pulses,
   .em-shine { display: none; }
+}
+
+/* Contact page — phone number drawn as dots, above the form */
+.contact-phone {
+  margin-bottom: 30px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid #ece5da;
+}
+.contact-phone-dots {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+/* Bring the form card up closer to the hero. */
+.section.contact-section { padding-top: 40px; }
+@media (max-width: 920px) {
+  .section.contact-section { padding-top: 28px; }
 }
