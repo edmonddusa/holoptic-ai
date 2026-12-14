@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useI18n } from '../context/I18nContext';
-import ProjectorField from '../components/ProjectorField';
+import PhoneDots from '../components/PhoneDots';
 
 const EMAIL = 'eddie@holoptic.org';
 
@@ -56,9 +56,11 @@ export default function Contact() {
       </header>
 
       <section className="section contact-section">
-        <ProjectorField className="contact-projector" />
         <div className="container contact-stage">
           <div className="contact-panel">
+            <div className="contact-phone">
+              <PhoneDots words={[t('phoneTalk')]} className="contact-phone-dots" />
+            </div>
             <form
               id="leadForm"
               className="contact-form"
